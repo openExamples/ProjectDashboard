@@ -1,0 +1,614 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<ot-shell page="bc" bleed></ot-shell>
+<title>Бизнес-кейс «OneTrade»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap">
+<style>
+/* Layout: вкладки «Бизнес-кейс / План выгод» → шапка компании (как в Ганте, реестре и плане коммуникаций) → один лист документа на светло-зелёной подложке: реквизиты и «Утверждаю» → разделы бизнес-кейса → лист согласования с подписями → история версий. */
+:root{
+  --page:#dbeedd; --page-line:#b6d6bd; --doc:#22703f;
+  --paper:#ffffff; --paper-2:#f3f9f4; --line:#d5e7d9; --line-strong:#b4ccba;
+  --ink:#16211a; --ink-2:#4c5d51; --ink-3:#82948a;
+  --sign:#1f3f8f; --stamp:#22703f; --ok:#22703f; --ok-soft:#e1f2e5; --warn:#a2581a; --warn-soft:#f8ebde; --neg:#b0372f; --neg-soft:#f9e4e2;
+  --shadow:0 18px 50px rgba(24,70,38,.14); --page-bmp:#c4e1ca; --page-line-bmp:#9fc8a9; --bar:#22703f; --bar-soft:#cfe7d6; --proj:#7a8a80;
+  --f-ui:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-doc:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --f-sig:"Marck Script","Segoe Script","Brush Script MT",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0f1f14; --page-line:#25432d; --doc:#7fd39b;
+  --paper:#151b17; --paper-2:#1b231d; --line:#28332b; --line-strong:#3c4b40;
+  --ink:#e3ece5; --ink-2:#a9b8ad; --ink-3:#7c8c80;
+  --sign:#9db4ff; --stamp:#7fd39b; --ok:#6cc895; --ok-soft:#173022; --warn:#e3a468; --warn-soft:#3a2818; --neg:#f08a80; --neg-soft:#3a1c1a;
+  --shadow:0 18px 50px rgba(0,0,0,.5); --page-bmp:#163322; --page-line-bmp:#2f5a3c; --bar:#6cc895; --bar-soft:#1f3a29; --proj:#8a9a90; --page-bmp:#163322; --page-line-bmp:#2f5a3c; --bar:#6cc895; --bar-soft:#1f3a29; --proj:#8a9a90; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#0f1f14; --page-line:#25432d; --doc:#7fd39b;
+  --paper:#151b17; --paper-2:#1b231d; --line:#28332b; --line-strong:#3c4b40;
+  --ink:#e3ece5; --ink-2:#a9b8ad; --ink-3:#7c8c80;
+  --sign:#9db4ff; --stamp:#7fd39b; --ok:#6cc895; --ok-soft:#173022; --warn:#e3a468; --warn-soft:#3a2818; --neg:#f08a80; --neg-soft:#3a1c1a;
+  --shadow:0 18px 50px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 36px}
+:focus-visible{outline:2px solid var(--doc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Шапка */
+.head{display:flex;gap:16px;align-items:center;max-width:920px;margin:0 auto}
+.logo{width:64px;height:64px;flex:none;background:url(data:image/png;base64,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) center/contain no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:invert(1)}}
+:root[data-theme="dark"] .logo{filter:invert(1)}
+.head-main{min-width:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow svg{width:12px;height:12px;fill:currentColor}
+.doctype{margin-left:6px;padding:2px 8px;border-radius:5px;background:var(--doc);color:var(--paper);letter-spacing:.06em}
+.head h1{margin:2px 0 4px;font-size:clamp(19px,2.6vw,26px);line-height:1.2;font-weight:600;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ink-2);font-size:13.5px}
+.facts b{color:var(--ink);font-weight:600}
+
+/* Лист */
+.sheet{max-width:920px;margin:20px auto 0;background:var(--paper);border:1px solid var(--page-line);box-shadow:var(--shadow);
+  padding:clamp(20px,5vw,56px) clamp(16px,5.5vw,64px) clamp(24px,5vw,52px);font-family:var(--f-doc);font-size:15px;line-height:1.55}
+.req{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 32px;align-items:flex-start;font-family:var(--f-ui);font-size:12.5px;color:var(--ink-2)}
+.req dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}
+.req dt{color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding-top:1px}
+.req dd{margin:0;color:var(--ink)}
+.approve{min-width:250px;border:1px solid var(--line-strong);padding:12px 16px;font-family:var(--f-doc);font-size:13.5px;color:var(--ink);background:var(--paper-2)}
+.approve .cap{font-family:var(--f-ui);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--stamp)}
+.approve .sigline{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.title{text-align:center;margin:30px 0 26px}
+.title .kind{font-family:var(--f-ui);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--doc);font-weight:600}
+.title h2{font-size:clamp(21px,3.4vw,30px);font-weight:600;line-height:1.2;margin:6px auto 6px;max-width:28ch;text-wrap:balance}
+.title p{margin:0;color:var(--ink-2);font-style:italic}
+
+section{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:0 6px;padding:16px 0;border-top:1px solid var(--line)}
+section>.n{font-family:var(--f-ui);font-weight:600;color:var(--doc);font-size:15px;padding-top:1px}
+section>.b{min-width:0}
+section h3{font-family:var(--f-ui);font-size:15px;font-weight:600;margin:0 0 6px;letter-spacing:.01em}
+section p{margin:0 0 8px;max-width:72ch}
+section p:last-child{margin-bottom:0}
+ul.l,ol.l{margin:4px 0 0;padding-left:1.2em;max-width:72ch}
+ul.l li,ol.l li{margin:3px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px}
+.sub{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:2px 0 2px}
+.wrap{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-family:var(--f-ui);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)}
+.code{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.chip{display:inline-block;font-family:var(--f-ui);font-size:11.5px;padding:0 6px;border-radius:4px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+
+/* Лист согласования */
+.signs{margin-top:8px;display:grid;gap:0}
+.sg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(130px,1fr) 104px;gap:6px 18px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.sg .who b{display:block;font-weight:600}
+.sg .who span{display:block;font-size:13px;color:var(--ink-2);font-family:var(--f-ui)}
+.sg .role{font-family:var(--f-ui);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--doc);font-weight:600}
+.sig{font-family:var(--f-sig);color:var(--sign);font-size:26px;line-height:1;border-bottom:1px solid var(--ink-3);padding:0 4px 2px;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap;overflow:hidden}
+.date{font-family:var(--f-ui);font-size:13px;border-bottom:1px solid var(--ink-3);padding-bottom:3px;text-align:center}
+.cap2{font-family:var(--f-ui);font-size:10.5px;color:var(--ink-3);text-align:center;letter-spacing:.05em;margin-top:2px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:22px;font-family:var(--f-ui);font-size:11.5px;color:var(--ink-3)}
+
+/* Вопросы */
+details.qs{max-width:920px;margin:16px auto 0;background:var(--paper);border:1px solid var(--page-line);padding:12px 18px}
+details.qs summary{cursor:pointer;font-weight:600;color:var(--doc)}
+details.qs ol{margin:10px 0 2px;padding-left:1.3em;font-family:var(--f-doc);font-size:14.5px;max-width:80ch}
+details.qs li{margin:5px 0}
+
+@media (max-width:620px){
+  .sg{grid-template-columns:1fr 104px}
+  .sg .who{grid-column:1/-1}
+  section{grid-template-columns:1.9em minmax(0,1fr)}
+  .approve{min-width:0;width:100%}
+}
+
+/* Бизнес-кейс */
+.ask{margin-top:10px;padding:10px 14px;background:var(--ok-soft);border-left:3px solid var(--doc);max-width:72ch}
+dl.situ{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:6px 0 0;padding:12px 16px;background:var(--paper-2);border:1px solid var(--line);max-width:76ch}
+dl.situ dt{font-family:var(--f-ui);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--doc);font-weight:600;padding-top:3px}
+dl.situ dd{margin:0}
+.pill{display:inline-block;font-family:var(--f-ui);font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap;margin-right:4px}
+.pill.yes{background:var(--ok-soft);color:var(--ok)}
+.pill.no{background:var(--neg-soft);color:var(--neg)}
+tr.rec td{background:var(--ok-soft)}
+tr.rec td:first-child{box-shadow:inset 3px 0 0 var(--doc);padding-left:8px}
+td.pos{color:var(--ok)} td.neg{color:var(--neg)} .muted{color:var(--ink-3)}
+table.cf td:first-child,table.opt td:first-child{min-width:220px}
+table.kp{margin-top:14px}
+.note{font-size:13.5px;color:var(--ink-2)}
+@media (max-width:620px){dl.situ{grid-template-columns:1fr}dl.situ dt{padding-top:6px}}
+.foot a,.note a{color:var(--doc)}
+
+/* Вкладки документов */
+body{transition:background-color .25s}
+body[data-doc="benefits"]{--page:var(--page-bmp);--page-line:var(--page-line-bmp)}
+.tabs{max-width:920px;margin:0 auto 16px;display:flex;gap:4px;border-bottom:1px solid var(--page-line)}
+.tabs button{appearance:none;flex:0 1 auto;min-width:0;border:1px solid transparent;border-bottom:0;background:transparent;padding:8px 14px 9px;margin-bottom:-1px;border-radius:6px 6px 0 0;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25;font-family:var(--f-ui);color:var(--ink-2)}
+.tabs .en{font-weight:600;font-size:13.5px}
+.tabs .ru{font-size:12px;color:var(--ink-3)}
+.tabs button:hover .en{color:var(--doc)}
+.tabs button[aria-selected="true"]{background:var(--paper);border-color:var(--page-line)}
+.tabs button[aria-selected="true"] .en{color:var(--doc)}
+@media (max-width:520px){.tabs button{flex:1 1 0;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+h3 .en{color:var(--doc)}
+.note a,.foot a{color:var(--doc)}
+
+/* Номера выгод */
+.bid{display:inline-block;font-family:var(--f-ui);font-size:11px;font-weight:600;line-height:1.5;padding:0 6px;border-radius:4px;background:var(--doc);color:var(--paper);margin-right:2px;vertical-align:1px}
+.bid.n{background:var(--ink-2)}
+table.ben td:first-child{min-width:230px}
+table.ben td.r{white-space:normal;min-width:150px}
+
+/* Приватные блоки для C-level */
+details.clevel{margin:16px 0 0;border:1px dashed var(--line-strong);background:var(--paper-2);border-radius:4px}
+details.clevel>summary{cursor:pointer;list-style:none;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-family:var(--f-ui)}
+details.clevel>summary::-webkit-details-marker{display:none}
+details.clevel>summary::after{content:"Показать ▾";margin-left:auto;font-size:12px;font-weight:600;color:var(--doc)}
+details.clevel[open]>summary::after{content:"Скрыть ▴"}
+details.clevel>section{padding-left:14px;padding-right:14px}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--neg);background:var(--neg-soft);padding:2px 8px;border-radius:4px}
+.lock svg{width:11px;height:11px;fill:currentColor}
+.clevel .st{font-size:13px;color:var(--ink-2)}
+details.clevel + section{margin-top:16px}
+
+/* Таймлайн выгод */
+.tlw{overflow-x:auto;margin-top:10px}
+.tl{padding-right:24px;min-width:700px;display:grid;grid-template-columns:200px minmax(0,1fr);font-family:var(--f-ui);font-size:12.5px}
+.tl .lab{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.tl .lab b{display:block;font-weight:600;color:var(--ink)}
+.tl .lab span{color:var(--ink-3);font-size:11.5px}
+.tl .trk{position:relative;border-bottom:1px solid var(--line);min-height:46px}
+.tl .trk.tall{min-height:58px}
+.tl .hdl{border-bottom:1px solid var(--line-strong)}
+.tl .trk.hdl{min-height:0;padding-bottom:4px}
+.yrs,.qs{position:relative;height:18px}
+.yrs>div,.qs>div{position:absolute;top:0;height:100%;text-align:center;border-left:1px solid var(--line-strong);white-space:nowrap;overflow:hidden}
+.yrs>div{font-weight:600;color:var(--ink-2)}
+.qs>div{font-size:11px;color:var(--ink-3);border-left-color:var(--line)}
+.grid{position:absolute;inset:0;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.bar{position:absolute;top:50%;height:18px;transform:translateY(-50%);border-radius:3px;background:var(--bar);color:var(--paper);font-size:11px;line-height:18px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.bar.prep{background:repeating-linear-gradient(135deg,var(--bar-soft) 0 5px,transparent 5px 9px);border:1px solid var(--bar);line-height:16px;color:var(--ink-2)}
+.bar.proj{background:var(--proj)}
+.bar.soft{background:var(--bar-soft);color:var(--ink)}
+.dia{position:absolute;top:50%;width:13px;height:13px;background:var(--stamp);transform:translate(-50%,-50%) rotate(45deg);border:2px solid var(--paper)}
+.dia.m{background:var(--warn)}
+.tall .dia{top:36%}
+.dlab{position:absolute;bottom:3px;transform:translateX(-50%);font-size:10.5px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vl{position:absolute;top:0;bottom:0;border-left:2px dashed var(--neg);opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-family:var(--f-ui);font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.d{width:10px;height:10px;transform:rotate(45deg);border-radius:0}
+.legend i.hatch{background:repeating-linear-gradient(135deg,var(--bar-soft) 0 5px,transparent 5px 9px);border:1px solid var(--bar)}
+.legend i.vline{width:0;height:12px;border-left:2px dashed var(--neg);border-radius:0}
+.fc{display:inline-block;font-family:var(--f-ui);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.fc.ok{color:var(--ok);background:var(--ok-soft)}.fc.warn{color:var(--warn);background:var(--warn-soft)}.fc.bad{color:var(--neg);background:var(--neg-soft)}
+.fcn{font-size:11.5px;color:var(--ink-2);margin-top:3px}.ash{margin:18px 0 6px;font-size:13px}
+</style>
+
+<nav class="tabs" role="tablist" aria-label="Документы">
+  <button type="button" role="tab" id="tab-bc" data-tab="business-case" aria-controls="doc-business-case"><span class="en">Business Case</span><span class="ru">Бизнес-кейс</span></button>
+  <button type="button" role="tab" id="tab-bmp" data-tab="benefits" aria-controls="doc-benefits"><span class="en">Benefits Management Plan</span><span class="ru">План управления выгодами</span></button>
+</nav>
+
+<!-- ===================== БИЗНЕС-КЕЙС ===================== -->
+<div class="doc" id="doc-business-case" role="tabpanel" aria-labelledby="tab-bc">
+<header class="head">
+  <div class="logo" role="img" aria-label="Логотип PMO"></div>
+  <div class="head-main">
+    <div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Собственность компании Altavera · Конфиденциально<span class="doctype">Бизнес-кейс</span></div>
+    <h1>Бизнес-кейс · «OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h1>
+    <div class="facts"><span>Версия <b>1.1</b></span><span>Статус <b>Утверждён</b></span><span>Решение совета от <b class="num" data-d="-3"></b></span><span>Владелец <b>Андрей Волков</b></span><span>Запрос <b class="num">$276 200</b></span></div>
+  </div>
+</header>
+
+<article class="sheet">
+  <div class="req">
+    <dl>
+      <dt>Документ</dt><dd>BC-OT-<span data-d="1" data-f="y"></span>-01, версия 1.1</dd>
+      <dt>Проект</dt><dd>«OneTrade»</dd>
+      <dt>Владелец</dt><dd>Андрей Волков, спонсор проекта</dd>
+      <dt>Адресат</dt><dd>Совет директоров Altavera</dd>
+      <dt>Основание</dt><dd>Решение совета № СД-<span data-d="-3" data-f="y"></span>-03</dd>
+      <dt>Доступ</dt><dd>Конфиденциально, членам совета и участникам проекта</dd>
+    </dl>
+    <div class="approve">
+      <div class="cap">УТВЕРЖДАЮ</div>
+      <div>Председатель совета директоров<br>Altavera</div>
+      <div class="sigline"><span class="sig" style="flex:1">Е. Гордеева</span><span>Е. Гордеева</span></div>
+      <div class="num" style="margin-top:6px" data-d="-3" data-f="long"></div>
+    </div>
+  </div>
+
+  <div class="title">
+    <div class="kind">Бизнес-кейс проекта</div>
+    <h2>«OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h2>
+    <p>Обоснование того, что ожидаемая ценность проекта оправдывает вложения и риски. Служит основой для устава проекта</p>
+  </div>
+
+  <section><div class="n">1</div><div class="b">
+    <h3>Резюме и запрашиваемое решение</h3>
+    <p>На ближайшем заседании, <span class="num" data-d="94" data-f="dn"></span>, совет директоров решает, вкладывать ли $4 млн в маркетинговый запуск единой торговой платформы: запускать публично, доработать или закрыть. Сейчас у совета нет измеримых данных о том, готов ли продукт к массовому рынку, а ошибка в любую сторону стоит дороже самого проекта.</p>
+    <p>Предлагается за 94 рабочих дня выпустить MVP OneTrade и провести закрытую бету на 15 реальных счетах. Проект даёт совету доказательную базу к заседанию и оставляет компании единую платформу, банк данных беты и промо-материалы для запуска.</p>
+    <div class="ask"><b>Совету предлагается</b> одобрить вариант Г, выделить <b class="num">$276 200</b> (включая резервы) и поручить спонсору запустить проект с <span class="num" data-d="1"></span>.</div>
+  </div></section>
+
+  <section><div class="n">2</div><div class="b">
+    <h3>Бизнес-потребность</h3>
+    <dl class="situ">
+      <dt>Проблема</dt><dd>У совета директоров нет данных о готовности единой платформы к массовому рынку.</dd>
+      <dt>Затрагивает</dt><dd>Решение о маркетинговом запуске стоимостью около $4,0 млн, поддержку двух старых приложений, планы департамента маркетинга и продаж.</dd>
+      <dt>Последствие</dt><dd>Совет решает по экспертным мнениям. Если продукт не готов, компания узнает об этом, уже потратив около половины бюджета запуска.</dd>
+      <dt>Решение</dt><dd>MVP, закрытая бета на реальных счетах, сравнение с конкурентами и наглядные материалы к заседанию совета.</dd>
+    </dl>
+  </div></section>
+
+  <section><div class="n">3</div><div class="b">
+    <h3>Цели проекта и связь с целями организации</h3>
+    <div class="wrap"><table>
+      <thead><tr><th>Цель организации</th><th>Цель проекта</th></tr></thead>
+      <tbody>
+        <tr><td>Запускать крупные инициативы только после проверки ключевой гипотезы (инвестиционная политика Altavera)</td><td>Представить совету результаты беты и сравнение с конкурентами к заседанию (Д94)</td></tr>
+        <tr><td>Вывести на рынок бренд OneTrade</td><td>Подготовить промо-ролик и демо-пак, пригодные для публичного показа после визы юристов</td></tr>
+        <tr><td>Сократить затраты на поддержку продуктов</td><td>Создать единую платформу и банк данных беты как эталон для следующих релизов</td></tr>
+      </tbody></table></div>
+    <p class="note" style="margin-top:8px">Измеримые формулировки целей и критерии успеха проекта закрепляются в <a href="charter.html">уставе</a>.</p>
+  </div></section>
+
+  <section><div class="n">4</div><div class="b">
+    <h3>Рассмотренные варианты и аппетит к риску</h3>
+    <p>Варианты сравнивались с заявлением о риск-аппетите Altavera, которое совет утвердил на <span data-d="1" data-f="y"></span> год:</p>
+    <dl class="situ">
+      <dt>Финансы</dt><dd>Готовы потерять до <b>$300 000</b> на проверку одной гипотезы ранней стадии.</dd>
+      <dt>Стратегия</dt><dd>Принимаем неопределённость результата, но не запускаем программы дороже $1 млн без проверенных данных.</dd>
+      <dt>Комплаенс и закон</dt><dd>Нулевая толерантность: работа с реальными счетами только под полным контролем компании и с допуском регулятора.</dd>
+      <dt>Данные и права</dt><dd>Низкий аппетит: данные клиентов и права на алгоритмы не покидают Altavera.</dd>
+    </dl>
+    <div class="wrap" style="margin-top:10px"><table class="opt">
+      <thead><tr><th>Вариант</th><th class="r">Затраты</th><th>Готово к заседанию</th><th>Аппетит к риску</th><th>Вывод</th></tr></thead>
+      <tbody>
+        <tr><td><b>А. Ничего не делать.</b> Совет решает по экспертным мнениям.</td><td class="r num">$0</td><td>Да</td><td><span class="pill no">Превышен</span> Стратегия: решение на $4 млн без данных</td><td>Отклонён</td></tr>
+        <tr><td><b>Б. Отложить решение на 12 месяцев</b> и развивать два приложения отдельно.</td><td class="r num">$0 сейчас</td><td>Нет</td><td><span class="pill yes">В пределах</span></td><td>Отклонён: упущено окно выхода на рынок</td></tr>
+        <tr><td><b>В. Заказать разработку</b> внешнему подрядчику.</td><td class="r num">≈ $185 000</td><td>Нет, через 3 месяца после заседания</td><td><span class="pill no">Превышен</span> Данные клиентов у подрядчика, бета вне контроля компании</td><td>Отклонён</td></tr>
+        <tr class="rec"><td><b>Г. Собственный MVP «OneTrade»</b> с закрытой бетой.</td><td class="r num">$276 200</td><td>Да</td><td><span class="pill yes">В пределах</span> Максимальная потеря $276 200 &lt; $300 000</td><td><b>Рекомендован</b></td></tr>
+        <tr><td><b>Д. Полноценный запуск сразу:</b> три рынка и маркетинговая кампания.</td><td class="r num">≈ $640 000</td><td>Нет, через 6 месяцев после заседания</td><td><span class="pill no">Превышен</span> Финансы: больше $300 000</td><td>Отклонён</td></tr>
+      </tbody></table></div>
+    <p style="margin-top:10px"><b>Рекомендация: вариант Г.</b> Это единственный вариант, который укладывается в аппетит к риску и даёт данные к заседанию совета. Запас до финансового порога составляет всего $23 800, поэтому любое изменение, которое увеличивает затраты больше чем на эту сумму, требует решения совета, а не только спонсора.</p>
+  </div></section>
+
+  <section><div class="n">5</div><div class="b">
+    <h3>Ожидаемые выгоды</h3>
+    <div class="wrap"><table id="ben-bc" class="ben"></table></div>
+    <p class="note" style="margin-top:8px">Проект также укрепит репутацию компании как технологичного брокера и даст проверенный процесс работы с регулятором. Эти выгоды не измеряются и в расчёт не входят.</p>
+    <div class="ask"><b>Итог анализа затрат и выгод.</b> Затраты $276 200. Финансовые выгоды за три года около $705 тыс., из них $400 тыс. приходится на расчётную ценность решения совета (B4). Проект оправдан прежде всего этой ценностью: одной экономии B1–B3 для окупаемости недостаточно.</div>
+    <p class="note" style="margin-top:8px">Метрики, владельцы и сроки получения выгод описаны в <a href="#benefits" data-go="benefits">плане управления выгодами</a>.</p>
+  </div></section>
+
+  <details class="clevel">
+    <summary><span class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Приватная информация · только для C-level</span><span class="st">6. Затраты и финансовая оценка · 7. Ценность решения и чувствительность</span></summary>
+
+  <section><div class="n">6</div><div class="b">
+    <h3>Затраты и финансовая оценка</h3>
+    <p class="note">Тыс. $. Горизонт 3 года, год проекта считается годом 0 без дисконтирования. Ставка дисконтирования 12&nbsp;% (барьерная ставка Altavera). Затраты на проект указаны по уставу, включая оба резерва.</p>
+    <div class="wrap"><table class="num cf">
+      <thead><tr><th>Статья</th><th class="r">Год 0</th><th class="r">Год 1</th><th class="r">Год 2</th><th class="r">Итого</th></tr></thead>
+      <tbody>
+        <tr><td>Инвестиции в проект</td><td class="r neg">−276,2</td><td class="r">—</td><td class="r">—</td><td class="r neg">−276,2</td></tr>
+        <tr><td>Операционные затраты: хранение данных, поддержка модели</td><td class="r neg">−6,0</td><td class="r neg">−12,0</td><td class="r neg">−12,0</td><td class="r neg">−30,0</td></tr>
+        <tr><td>B1. Отказ от двух старых приложений</td><td class="r">—</td><td class="r pos">+110,0</td><td class="r pos">+110,0</td><td class="r pos">+220,0</td></tr>
+        <tr><td>B2. Замена заказного промо-контента</td><td class="r pos">+45,0</td><td class="r">—</td><td class="r">—</td><td class="r pos">+45,0</td></tr>
+        <tr><td>B3. B2B API сигналов</td><td class="r">—</td><td class="r">—</td><td class="r pos">+40,0</td><td class="r pos">+40,0</td></tr>
+        <tr class="tot"><td>Чистый поток, консервативный сценарий</td><td class="r neg">−237,2</td><td class="r pos">+98,0</td><td class="r pos">+138,0</td><td class="r neg">−1,2</td></tr>
+        <tr><td class="muted">Накопленный поток</td><td class="r muted">−237,2</td><td class="r muted">−139,2</td><td class="r muted">−1,2</td><td class="r"></td></tr>
+        <tr><td>B4. Ожидаемые предотвращённые потери</td><td class="r pos">+400,0</td><td class="r">—</td><td class="r">—</td><td class="r pos">+400,0</td></tr>
+        <tr class="tot"><td>Чистый поток с учётом ценности решения</td><td class="r pos">+162,8</td><td class="r pos">+98,0</td><td class="r pos">+138,0</td><td class="r pos">+398,8</td></tr>
+      </tbody></table></div>
+    <div class="wrap"><table class="num kp">
+      <thead><tr><th>Показатель</th><th class="r">Консервативный (B1–B3)</th><th class="r">С ценностью решения (B1–B4)</th></tr></thead>
+      <tbody>
+        <tr><td>NPV при 12&nbsp;%</td><td class="r neg"><b>−$39,7 тыс.</b></td><td class="r pos"><b>+$360,3 тыс.</b></td></tr>
+        <tr><td>Приведённые выгоды / приведённые затраты</td><td class="r">262,8 / 302,5</td><td class="r">662,8 / 302,5</td></tr>
+        <tr><td>Коэффициент выгоды к затратам (BCR)</td><td class="r">0,87</td><td class="r">2,19</td></tr>
+        <tr><td>ROI (по приведённым величинам)</td><td class="r neg">−13&nbsp;%</td><td class="r pos">+119&nbsp;%</td></tr>
+        <tr><td>Срок окупаемости</td><td class="r">не окупается за 3 года</td><td class="r">в день решения совета (Д94)</td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section><div class="n">7</div><div class="b">
+    <h3>Ценность решения и чувствительность</h3>
+    <ul class="l">
+      <li><b>Сумма под риском.</b> Маркетинговый запуск стоит около $4,0 млн. Если продукт не готов, это выяснится примерно на середине кампании. Потери составят около $2,0 млн.</li>
+      <li><b>Вероятность.</b> Ведущий архитектор оценивает вероятность того, что продукт не готов к массовому запуску, в 20&nbsp;%.</li>
+      <li><b>Ожидаемая стоимость.</b> 20&nbsp;% × $2,0 млн = <b class="num">$400 тыс.</b> Данные беты позволяют не начинать неудачный запуск.</li>
+      <li><b>Точка безубыточности.</b> Проект окупается, если вероятность неготовности продукта выше <b>2&nbsp;%</b>: $39,7 тыс. ÷ $2,0 млн. Вывод устойчив даже при сильной ошибке в оценке архитектора.</li>
+      <li><b>Влияние CR-001.</b> В версии 1.0 при оценке $200 тыс. консервативный NPV был +$36,5 тыс. После CR-001 затраты выросли до $276,2 тыс., и консервативный NPV стал отрицательным. Поэтому бизнес-кейс пересмотрен до повторного утверждения устава.</li>
+    </ul>
+  </div></section>
+  </details>
+
+  <section><div class="n">8</div><div class="b">
+    <h3>Пересмотр бизнес-кейса</h3>
+    <p>Спонсор подтверждает, что бизнес-кейс актуален, на ключевых вехах проекта: «Допуск регулятора получен» (Д37) и «Бета-группа готова к тестам» (Д75). Внеочередной пересмотр проводится, если прогноз затрат превышает утверждённые $276 200, если результаты не успевают к заседанию совета (Д94) или если наступает один из терминирующих рисков устава.</p>
+  </div></section>
+
+  <section><div class="n">9</div><div class="b">
+    <h3>Решение совета директоров</h3>
+    <p><b>Протокол № СД-<span data-d="-3" data-f="y"></span>-03 от <span class="num" data-d="-3"></span>.</b> Бизнес-кейс версии 1.1 одобрен. Выделено $276 200 на вариант Г, включая резерв на непредвиденные расходы $20 000 и управленческий резерв $12 000. Спонсору поручено утвердить устав проекта.</p>
+    <p><b>Условие совета:</b> до начала бета-тестирования согласовать с председателем совета критерии go / no-go для решения о запуске.</p>
+  </div></section>
+
+  <section><div class="n">10</div><div class="b">
+    <h3>Лист согласования</h3>
+    <div class="signs">
+      <div class="sg"><div class="who"><span class="role">Подготовлено · Владелец бизнес-кейса</span><b>Андрей Волков</b><span>Директор по продукту, спонсор проекта</span></div>
+        <div><div class="sig">А. Волков</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Согласовано · Финансовая модель</span><b>Роман</b><span>Финансовый директор, член совета директоров</span></div>
+        <div><div class="sig">Роман</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Согласовано · Техническая обоснованность</span><b>Глеб Морозов</b><span>Ведущий архитектор</span></div>
+        <div><div class="sig">Г. Морозов</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Утверждено · Заказчик</span><b>Елена Гордеева</b><span>Председатель совета директоров Altavera</span></div>
+        <div><div class="sig">Е. Гордеева</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-3"></div><div class="cap2">дата</div></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="n">11</div><div class="b">
+    <h3>История версий</h3>
+    <div class="wrap"><table class="num">
+      <thead><tr><th>Версия</th><th>Дата</th><th>Что изменилось</th></tr></thead>
+      <tbody>
+        <tr><td>1.0</td><td data-d="-34"></td><td>Первичный бизнес-кейс. Оценка затрат $200 000 с резервами. Одобрен советом, на его основе выпущен устав v1.0.</td></tr>
+        <tr><td>1.1</td><td data-d="-3"></td><td>Пересмотр после CR-001: затраты выросли до $276 200. Добавлены оценка ценности решения и сверка вариантов с аппетитом к риску. Повторно одобрен советом. <span class="chip">CR-001</span></td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <div class="foot"><span>BC-OT-<span data-d="1" data-f="y"></span>-01 · v1.1</span><span>Связанные документы: <a href="#benefits" data-go="benefits">план управления выгодами</a>, <a href="charter.html">устав проекта</a>, ИСР и диаграмма Ганта, реестр стейкхолдеров, план коммуникаций</span></div>
+</article>
+
+</div>
+
+<!-- ===================== ПЛАН УПРАВЛЕНИЯ ВЫГОДАМИ ===================== -->
+<div class="doc" id="doc-benefits" role="tabpanel" aria-labelledby="tab-bmp" hidden>
+<header class="head">
+  <div class="logo" role="img" aria-label="Логотип PMO"></div>
+  <div class="head-main">
+    <div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Собственность компании Altavera · Конфиденциально<span class="doctype">План управления выгодами</span></div>
+    <h1>План управления выгодами · «OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h1>
+    <div class="facts"><span>Версия <b>1.1</b></span><span>Статус <b>Утверждён</b></span><span>Действует до <b class="num" data-m="30"></b></span><span>Владелец <b>Андрей Волков</b></span></div>
+  </div>
+</header>
+
+<article class="sheet">
+  <div class="req">
+    <dl>
+      <dt>Документ</dt><dd>BMP-OT-<span data-d="1" data-f="y"></span>-01, версия 1.1</dd>
+      <dt>Проект</dt><dd>«OneTrade»</dd>
+      <dt>Владелец плана</dt><dd>Андрей Волков, спонсор проекта</dd>
+      <dt>Основание</dt><dd>Бизнес-кейс BC-OT-<span data-d="1" data-f="y"></span>-01 v1.1</dd>
+      <dt>Горизонт</dt><dd><span class="num" data-d="1"></span> – <span class="num" data-m="30"></span>, дольше срока проекта</dd>
+      <dt>Доступ</dt><dd>Конфиденциально, членам совета и владельцам выгод</dd>
+    </dl>
+    <div class="approve">
+      <div class="cap">УТВЕРЖДАЮ</div>
+      <div>Председатель совета директоров<br>Altavera</div>
+      <div class="sigline"><span class="sig" style="flex:1">Е. Гордеева</span><span>Е. Гордеева</span></div>
+      <div class="num" style="margin-top:6px" data-d="-3" data-f="long"></div>
+    </div>
+  </div>
+
+  <div class="title">
+    <div class="kind">План управления выгодами</div>
+    <h2>«OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h2>
+    <p>Когда, как и кем будут получены и измерены выгоды, обещанные в бизнес-кейсе</p>
+  </div>
+
+  <section><div class="n">1</div><div class="b">
+    <h3>Назначение плана</h3>
+    <p>Бизнес-кейс обосновал проект ожидаемыми выгодами. Этот план отвечает за то, чтобы выгоды были получены и подтверждены цифрами. Большая часть выгод появится уже после закрытия проекта <span class="num" data-d="109"></span> (Д109), поэтому план ведёт спонсор, а не руководитель проекта, и действует ещё два с половиной года.</p>
+    <p>Проект создаёт результаты: платформу, банк данных беты, промо-ролик, отчёт. Выгоды появляются, когда этими результатами начинают пользоваться подразделения компании и клиенты.</p>
+  </div></section>
+
+  <section><div class="n">2</div><div class="b">
+    <h3><span class="en">Benefits</span> · Целевые выгоды и метрики</h3>
+    <p class="note">Выгоды из <a href="#business-case" data-go="business-case">бизнес-кейса</a>: B1–B4 и N1, те же номера и названия.</p>
+    <div class="wrap"><table id="ben-bmp" class="ben reg"></table></div>
+    <p class="note" style="margin-top:8px">Денежная оценка B4 расчётная и прямому измерению не подлежит. Поэтому для неё измеряется сам факт решения.</p>
+  </div></section>
+
+  <section><div class="n">3</div><div class="b">
+    <h3><span class="en">Benefits Realization Timeline</span> · Таймлайн реализации выгод</h3>
+    <p>Проект закрывается через несколько недель после заседания совета, а основные финансовые выгоды приходятся на два следующих года.</p>
+    <div class="tlw" id="tl" role="img" aria-label="Таймлайн реализации выгод на три года от старта проекта"></div>
+    <div class="legend"><span><i style="background:var(--proj)"></i>Проект</span><span><i style="background:var(--bar)"></i>Выгода реализуется</span><span><i class="hatch"></i>Подготовка, выгоды ещё нет</span><span><i class="d" style="background:var(--stamp)"></i>Разовая выгода</span><span><i class="d" style="background:var(--warn)"></i>Точка измерения</span><span><i class="vline"></i>Закрытие проекта <b class="num" id="close-date"></b></span></div>
+  </div></section>
+
+  <details class="clevel">
+    <summary><span class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Приватная информация · только для C-level</span><span class="st">4. Точки измерения и отчётность · 5. Передача результатов · 6. Допущения</span></summary>
+
+  <section><div class="n">4</div><div class="b">
+    <h3>Точки измерения и отчётность</h3>
+    <div class="wrap"><table class="num">
+      <thead><tr><th>Дата</th><th>Что измеряем</th><th>Кто отчитывается → кому</th></tr></thead>
+      <tbody>
+        <tr><td data-m="0"></td><td>B4: решение совета принято без дополнительных данных. Результаты проекта переданы владельцам выгод</td><td>А. Волков → совет</td></tr>
+        <tr><td data-m="6"></td><td>B2: заказной промо-контент не закупался, ролик использован в кампании запуска</td><td>Руководитель PR → А. Волков</td></tr>
+        <tr><td data-m="12"></td><td>B1: старые приложения выведены из эксплуатации. B3: не меньше трёх переговоров с покупателями API</td><td>А. Волков, Ник → совет</td></tr>
+        <tr><td data-m="18"></td><td>B1 за год, N1. Решение, продолжать ли работу по B3</td><td>А. Волков, Роман → совет</td></tr>
+        <tr><td data-m="24"></td><td>B3: подписан первый лицензионный договор</td><td>Ник → А. Волков</td></tr>
+        <tr><td data-m="30"></td><td>Итог по B1, B3 и N1. Закрытие плана</td><td>А. Волков → совет</td></tr>
+      </tbody></table></div>
+    <p class="note" style="margin-top:8px">Если выгода отстаёт от цели больше чем на 20&nbsp;%, владелец выгоды готовит корректирующие действия к следующему заседанию совета.</p>
+  </div></section>
+
+  <section><div class="n">5</div><div class="b">
+    <h3>Передача результатов и поддержание выгод</h3>
+    <div class="wrap"><table>
+      <thead><tr><th>Результат проекта</th><th>Кому передаётся</th><th>Что нужно для выгоды</th></tr></thead>
+      <tbody>
+        <tr><td>Платформа и банк данных беты (ИСР 2, 5.1)</td><td>Продуктовый департамент</td><td>Поддержка ИТ-инфраструктуры, $12 тыс. в год</td></tr>
+        <tr><td>Промо-ролик и демо-пак (5.3)</td><td>PR и корпоративные коммуникации</td><td>Виза юристов на публичный показ</td></tr>
+        <tr><td>API торговых сигналов</td><td>Маркетинг и продажи</td><td>Типовой лицензионный договор от юристов</td></tr>
+        <tr><td>Процесс закрытой беты (1.1, 4)</td><td>Ведущий архитектор</td><td>Допуск регулятора для следующих бета-групп</td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section><div class="n">6</div><div class="b">
+    <h3>Допущения</h3>
+    <ul class="l">
+      <li>Старые приложения выводятся из эксплуатации через полгода после закрытия проекта.</li>
+      <li>Кампания запуска запланирована PR на первые полгода после проекта.</li>
+      <li>Финтех-стартапам нужен доступ к торговым сигналам через API.</li>
+    </ul>
+  </div></section>
+  </details>
+
+  <section><div class="n">7</div><div class="b">
+    <h3><span class="en">Disbenefits</span> · Негативные последствия</h3>
+    <div class="wrap"><table>
+      <thead><tr><th>Последствие</th><th>Когда</th><th>Как ограничиваем</th></tr></thead>
+      <tbody>
+        <tr><td>Команда платформы занята проектом, доработки старых приложений откладываются</td><td>Д1 – Д94</td><td>Перенос доработок согласован с продуктовым департаментом до старта</td></tr>
+        <tr><td>QA-лид и data-инженер выведены из других работ</td><td>Д1 – Д94</td><td>Замещение по плану ресурсов департамента</td></tr>
+        <tr><td>Растёт внимание регулятора и обществ защиты инвесторов к компании</td><td>После выхода промо-ролика</td><td>PR согласует публичные материалы, комплаенс проверяет раскрытие рисков</td></tr>
+        <tr><td>Тестовые счета после проекта поддерживает брокерское подразделение</td><td>После проекта</td><td>Около $8 тыс. в год заложено в бюджет брокерского подразделения</td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section><div class="n">8</div><div class="b">
+    <h3>Риски получения выгод</h3>
+    <ul class="l">
+      <li><b>Риск выгоды B1:</b> миграция клиентов со старых приложений затянется, и их придётся поддерживать дольше.</li>
+      <li><b>Риск выгоды B2:</b> рассмотрение патентной заявки затянется и после проекта. Тогда, даже если проект сдан вовремя, юристы могут запретить публичный показ промо-ролика, пока заявка не одобрена. Ролик нельзя будет использовать в маркетинге, PR закажет видео у стороннего агентства, и выгода B2 ($45 тыс.) пропадёт.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="n">9</div><div class="b">
+    <h3>Лист согласования</h3>
+    <div class="signs">
+      <div class="sg"><div class="who"><span class="role">Подготовлено · Владелец плана</span><b>Андрей Волков</b><span>Директор по продукту, спонсор проекта</span></div>
+        <div><div class="sig">А. Волков</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Согласовано · Владелец выгоды B3</span><b>Ник</b><span>Департамент маркетинга и продаж</span></div>
+        <div><div class="sig">Ник</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Согласовано · Владелец выгоды N1</span><b>Глеб Морозов</b><span>Ведущий архитектор</span></div>
+        <div><div class="sig">Г. Морозов</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Согласовано · Финансовые метрики</span><b>Роман</b><span>Финансовый директор</span></div>
+        <div><div class="sig">Роман</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-4"></div><div class="cap2">дата</div></div></div>
+      <div class="sg"><div class="who"><span class="role">Утверждено · Заказчик</span><b>Елена Гордеева</b><span>Председатель совета директоров Altavera</span></div>
+        <div><div class="sig">Е. Гордеева</div><div class="cap2">подпись</div></div><div><div class="date num" data-d="-3"></div><div class="cap2">дата</div></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="n">10</div><div class="b">
+    <h3>История версий</h3>
+    <div class="wrap"><table class="num">
+      <thead><tr><th>Версия</th><th>Дата</th><th>Что изменилось</th></tr></thead>
+      <tbody>
+        <tr><td>1.0</td><td data-d="-34"></td><td>Первичный план вместе с бизнес-кейсом v1.0.</td></tr>
+        <tr><td>1.1</td><td data-d="-3"></td><td>После CR-001 добавлено негативное последствие: поддержка тестовых счетов после проекта. Сроки выгод сверены с новой датой закрытия проекта. <span class="chip">CR-001</span></td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <div class="foot"><span>BMP-OT-<span data-d="1" data-f="y"></span>-01 · v1.1</span><span>Связанные документы: <a href="#business-case" data-go="business-case">бизнес-кейс</a>, <a href="charter.html">устав проекта</a>, реестр стейкхолдеров, план коммуникаций</span></div>
+</article>
+
+</div>
+
+<script src="data/project.js" charset="utf-8"></script>
+<script src="data/plan.js" charset="utf-8"></script>
+<script src="data/stakeholders.js" charset="utf-8"></script>
+<script src="data/comms.js" charset="utf-8"></script>
+<script src="data/risks.js" charset="utf-8"></script>
+<script src="data/risks-view.js" charset="utf-8"></script>
+<script src="data/benefits.js" charset="utf-8"></script>
+<script src="js/status.js" charset="utf-8"></script>
+<script src="js/shell.js" charset="utf-8"></script>
+<script>
+/* Плавающий календарь, как в Ганте: Д1 = первый понедельник следующего месяца, пятидневка.
+   [data-d="N"]  — рабочий день проекта N (отрицательный — до старта);
+   [data-m="K"]  — последний день месяца через K месяцев после месяца закрытия проекта (Д109);
+   data-f: "" → 09.06.2028 · "dn" → 09.06.2028 (Д94) · "long" → «09» июня 2028 г. · "y" → 2028 */
+(()=>{
+  const DAY=864e5,MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const dow=n=>(new Date(n*DAY).getUTCDay()+6)%7;
+  const S0=(()=>{const n=new Date();let s=Math.round(Date.UTC(n.getFullYear(),n.getMonth()+1,1)/DAY);while(dow(s)!==0)s++;return s})();
+  const wd=k=>{let t=S0;if(k>=1){let n=k-1;while(n>0){t++;if(dow(t)<5)n--}}else{let n=-k;while(n>0){t--;if(dow(t)<5)n--}}return t};
+  const D=n=>new Date(n*DAY);
+  const closeDn=wd(109);
+  const mEnd=k=>{const d=D(closeDn);return Math.round(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k+1,0)/DAY)};
+  const p2=x=>String(x).padStart(2,'0');
+  const fmt=n=>{const d=D(n);return p2(d.getUTCDate())+'.'+p2(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
+  const lng=n=>{const d=D(n);return '«'+p2(d.getUTCDate())+'» '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()+' г.'};
+  const dnLabel=k=>'Д'+String(k).replace('-','−');
+  document.querySelectorAll('[data-d],[data-m]').forEach(el=>{
+    const n=el.dataset.m!=null?mEnd(+el.dataset.m):wd(+el.dataset.d),f=el.dataset.f||'';
+    el.textContent=f==='long'?lng(n):f==='y'?String(D(n).getUTCFullYear()):f==='dn'?fmt(n)+' ('+dnLabel(el.dataset.d)+')':fmt(n);
+  });
+  window.OT_DATES={S0,wd,mEnd,closeDn,D,fmt};
+})();
+
+const {BEN,ASSUME,benFc}=OT_BEN;
+const bid=b=>`<span class="bid${b.id[0]==='N'?' n':''}">${b.id}</span>`;
+document.getElementById('ben-bc').innerHTML=`<thead><tr><th>Выгода</th><th class="r">Оценка и срок</th></tr></thead><tbody>`+
+  BEN.map(b=>`<tr><td>${bid(b)} <b>${b.name}.</b> ${b.desc}</td><td class="r">${b.val}</td></tr>`).join('')+`</tbody>`;
+document.getElementById('ben-bmp').innerHTML=`<thead><tr><th>Выгода</th><th>Связь со стратегией</th><th>Метрика и источник</th><th>База → цель</th><th>Владелец</th><th>Прогноз на Д${OT_PROJECT.status}</th></tr></thead><tbody>`+
+  BEN.map(b=>{const f=benFc(b);const fc=f==='risk'?`<span class="fc bad">под угрозой</span><div class="fcn">прогноз Д${OT_PLAN.forecast()} позже заседания Д${OT_PROJECT.deadline}</div>`:f==='watch'?'<span class="fc warn">отстаёт</span>':'<span class="fc ok">в плане</span>';
+   return `<tr><td>${bid(b)} <b>${b.name}</b></td><td>${b.strat}</td><td>${b.metric}</td><td class="num">${b.goal}</td><td>${b.owner}</td><td>${fc}</td></tr>`}).join('')+`</tbody>`;
+(()=>{const t=document.getElementById('ben-bmp');const host=t.closest('.wrap')||t;
+  host.insertAdjacentHTML('afterend',`<h4 class="ash">Ключевые допущения бизнес-кейса</h4><div class="wrap"><table class="asm"><thead><tr><th>Допущение</th><th>Статус</th><th>Основание</th></tr></thead><tbody>${ASSUME.map(a=>`<tr><td><b>${a.id}</b> ${a.t}</td><td>${a.st==='doubt'?'<span class="fc warn">под вопросом</span>':'<span class="fc ok">в силе</span>'}</td><td>${a.note}</td></tr>`).join('')}</tbody></table></div>`);})();
+
+/* Таймлайн реализации выгод: ось от месяца старта до конца горизонта плана, по кварталам */
+(()=>{
+  const host=document.getElementById('tl');if(!host)return;
+  const {wd,mEnd,closeDn,D,fmt}=window.OT_DATES;
+  const mi=n=>{const d=D(n);return d.getUTCFullYear()*12+d.getUTCMonth()};
+  const a0=mi(wd(1)),aN=mi(mEnd(30))+2,T=aN-a0;
+  const pos=n=>{const d=D(n),dim=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return (mi(n)-a0+(d.getUTCDate()-1)/dim)/T*100};
+  const P=x=>x.toFixed(3)+'%';
+  let yrs='',qs='',grid='';
+  for(let m=a0;m<aN;){const y=Math.floor(m/12),e=Math.min(aN,(y+1)*12);
+    yrs+=`<div style="left:${P((m-a0)/T*100)};width:${P((e-m)/T*100)}">${(e-m)>=3?y:''}</div>`;m=e;}
+  for(let m=a0;m<aN;){const e=Math.min(aN,m-(m%3)+3);
+    qs+=`<div style="left:${P((m-a0)/T*100)};width:${P((e-m)/T*100)}">${(e-m)>=2?'Q'+(Math.floor((m%12)/3)+1):''}</div>`;
+    if(m!==a0)grid+=`<i style="left:${P((m-a0)/T*100)}"></i>`;m=e;}
+  const close=pos(closeDn);
+  const bar=(c,a,b,t)=>`<div class="bar ${c}" style="left:${P(pos(a))};width:${P(pos(b)-pos(a))}" title="${fmt(a)} – ${fmt(b)}">${t||''}</div>`;
+  const dia=(c,n,lab)=>`<div class="dia ${c}" style="left:${P(pos(n))}" title="${fmt(n)}"></div>`+(lab?`<div class="dlab" style="left:${P(pos(n))}">${fmt(n).slice(3)}</div>`:'');
+  const rows=[
+    ['Проект «OneTrade»','Создаёт результаты, Д1 – Д94',bar('proj',wd(1),wd(94),'Проект')],
+    ['B4 · Решение совета','В день заседания совета, Д94',dia('',wd(94))],
+    ['B2 · Промо-контент','Первые полгода после проекта',bar('',closeDn,mEnd(6),'Запуск')],
+    ['B1 · Отказ от старых приложений','Полгода миграции, затем два года',bar('prep',closeDn,mEnd(6),'Миграция')+bar('',mEnd(6),mEnd(30),'−$110 тыс. в год')],
+    ['B3 · B2B API сигналов','Проверка спроса, затем выручка',bar('prep',mEnd(9),mEnd(18),'Проверка спроса')+bar('',mEnd(18),mEnd(30),'+$40 тыс.')],
+    ['N1 · Эталонный процесс беты','Каждый новый релиз',bar('soft',closeDn,mEnd(30),'Следующие релизы')],
+    ['Точки измерения','Отчёт владельцев выгод',[0,6,12,18,24,30].map(k=>dia('m',mEnd(k),1)).join(''),'tall']
+  ];
+  const g=`<div class="grid">${grid}</div><div class="vl" style="left:${P(close)}"></div>`;
+  host.innerHTML=`<div class="tl"><div class="lab hdl"></div><div class="trk hdl"><div class="yrs">${yrs}</div><div class="qs">${qs}</div></div>`+
+    rows.map(([n,s,c,x])=>`<div class="lab"><b>${n}</b><span>${s}</span></div><div class="trk ${x||''}">${g}${c}</div>`).join('')+`</div>`;
+  const cl=document.getElementById('close-date');if(cl)cl.textContent=fmt(closeDn);
+})();
+
+/* Вкладки: #business-case и #benefits */
+(()=>{
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  const show=id=>{if(!document.getElementById('doc-'+id))id='business-case';
+    tabs.forEach(t=>{const on=t.dataset.tab===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    document.querySelectorAll('.doc').forEach(d=>d.hidden=d.id!=='doc-'+id);
+    document.body.dataset.doc=id;};
+  tabs.forEach(t=>t.addEventListener('click',()=>{if(location.hash!=='#'+t.dataset.tab)location.hash=t.dataset.tab;else show(t.dataset.tab);window.scrollTo(0,0)}));
+  tabs.forEach((t,i)=>t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}}));
+  document.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.dataset.go;window.scrollTo(0,0)}));
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+})();
+
+</script>
+<script>/* favicon: link[rel=icon] учитывается только в <head>, поэтому вставляем его туда */
+(()=>{try{document.querySelectorAll('link[rel~="icon"]').forEach(n=>n.remove());const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href='data:image/png;base64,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';document.head.appendChild(l)}catch(e){}})();</script>
+
+</body></html>

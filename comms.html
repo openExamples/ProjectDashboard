@@ -1,0 +1,555 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<ot-shell page="comms" bleed></ot-shell>
+<title>План коммуникаций «OneTrade»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+/* Layout: шапка компании (как в Ганте и реестре) → панель видов и фильтров → белая рабочая область (план / ритм недели / хронология / кто что получает / правила) → легенда; карточка коммуникации выезжает справа. Тип документа считывается по светло-жёлтому фону рамки. */
+:root{
+  --page:#faf4d9; --page-line:#e8dca9; --doc:#8a6410;
+  --bg:#ffffff; --surface:#f7f7f3; --surface-2:#f0efe8; --line:#e6e4dc; --line-strong:#d2cfc2;
+  --ink:#1d1f27; --ink-2:#5b5e69; --ink-3:#8d8f98;
+  --accent:#3b5bdb; --accent-soft:#e8edfc; --sel:#efecdf;
+  --warn:#b0611a; --warn-soft:#fbeee0; --crit:#c23a3a; --crit-soft:#fbe7e7;
+  --ok:#2c8553; --ok-soft:#e2f2e8; --mute-soft:#eeede8; --violet:#7048b8; --violet-soft:#efe8fa;
+  --shadow:0 12px 40px rgba(40,32,10,.16);
+  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#1b190f; --page-line:#3a3420; --doc:#e2bb52;
+  --bg:#17181d; --surface:#1c1d23; --surface-2:#22232a; --line:#2d2e36; --line-strong:#3d3e48;
+  --ink:#e8e8ea; --ink-2:#a8a9b2; --ink-3:#74757f;
+  --accent:#86a0ff; --accent-soft:#222b47; --sel:#2a2820;
+  --warn:#e4a062; --warn-soft:#3a2a1a; --crit:#ef8080; --crit-soft:#3b2125;
+  --ok:#62c48f; --ok-soft:#1b3326; --mute-soft:#25262d; --violet:#b69af0; --violet-soft:#2e2542;
+  --shadow:0 12px 40px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#1b190f; --page-line:#3a3420; --doc:#e2bb52;
+  --bg:#17181d; --surface:#1c1d23; --surface-2:#22232a; --line:#2d2e36; --line-strong:#3d3e48;
+  --ink:#e8e8ea; --ink-2:#a8a9b2; --ink-3:#74757f;
+  --accent:#86a0ff; --accent-soft:#222b47; --sel:#2a2820;
+  --warn:#e4a062; --warn-soft:#3a2a1a; --crit:#ef8080; --crit-soft:#3b2125;
+  --ok:#62c48f; --ok-soft:#1b3326; --mute-soft:#25262d; --violet:#b69af0; --violet-soft:#2e2542;
+  --shadow:0 12px 40px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 28px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Шапка */
+.head{display:flex;gap:16px;align-items:center}
+.logo{width:64px;height:64px;flex:none;background:url(data:image/png;base64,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) center/contain no-repeat}
+.logo{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:invert(1)}}
+:root[data-theme="dark"] .logo{filter:invert(1)}
+.head-main{min-width:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow svg{width:12px;height:12px;fill:currentColor}
+.doctype{margin-left:6px;padding:2px 8px;border-radius:5px;background:var(--doc);color:var(--bg);letter-spacing:.06em}
+h1{margin:2px 0 4px;font-size:clamp(19px,2.6vw,26px);line-height:1.2;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ink-2);font-size:13.5px}
+.facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.facts .w,.facts .w b{color:var(--warn)}
+
+/* Панель */
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--ink-2);border-right:1px solid var(--line);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--ink);font-weight:600}
+.field{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
+.inp{border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);padding:7px 10px;min-width:0}
+#q{width:220px;max-width:100%}
+.chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--ink)}
+.chk input{width:16px;height:16px;accent-color:var(--accent)}
+
+.work{margin-top:14px;background:var(--bg);border:1px solid var(--page-line);border-radius:10px;padding:2px 14px 14px;overflow:hidden}
+.note{color:var(--ink-2);font-size:13px;margin:12px 0 0;max-width:86ch}
+.small{font-size:12.5px;color:var(--ink-2)}
+
+/* Таблица плана */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%}
+table.plan{min-width:1280px}
+th{position:sticky;top:0;z-index:2;background:var(--bg);text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);padding:10px 8px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover td{background:var(--surface)}
+tbody tr.row.cur td{background:var(--accent-soft)}
+tr.grp td{background:var(--surface-2);font-weight:700;padding:8px;cursor:pointer;user-select:none}
+tr.grp .cnt{color:var(--ink-3);font-weight:500;margin-left:6px}
+tr.grp .chev{display:inline-block;width:14px;transition:transform .15s;color:var(--ink-2)}
+tr.grp.closed .chev{transform:rotate(-90deg)}
+.id{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+.nm{font-weight:600}
+.sub{color:var(--ink-2);font-size:12.5px;margin-top:2px;max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:5px;background:var(--mute-soft);color:var(--ink-2);white-space:nowrap}
+.tag.cr{font-family:var(--f-mono);background:var(--warn-soft);color:var(--warn)}
+.who{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 7px;border-radius:5px;border:1px solid var(--line-strong);background:var(--bg);white-space:nowrap}
+.who .mono{color:var(--ink-3);font-size:10.5px}
+.who.r-N,.who.p-m{border-style:dotted;color:var(--ink-3)}
+.who.p-u{border-color:var(--ink-3);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.m-int{background:var(--ok-soft);color:var(--ok)}
+.m-push{background:var(--accent-soft);color:var(--accent)}
+.m-pull{background:var(--violet-soft);color:var(--violet)}
+.s-manage{background:var(--crit-soft);color:var(--crit)}
+.s-satisfy{background:var(--warn-soft);color:var(--warn)}
+.s-inform{background:var(--accent-soft);color:var(--accent)}
+.s-monitor{background:var(--mute-soft);color:var(--ink-2)}
+.cf{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.cf-0{background:var(--mute-soft);color:var(--ink-2)}
+.cf-1{background:var(--crit-soft);color:var(--crit)}
+.cf-2{background:var(--ok-soft);color:var(--ok)}
+.nx{font-size:12.5px;max-width:26ch}
+.nx .dd{font-family:var(--f-mono);font-weight:700;margin-right:5px}
+.nx.soon .dd{color:var(--warn)}
+.nx.none{color:var(--ink-3)}
+.freq{font-size:12.5px;max-width:20ch}
+.freq b{font-weight:600}
+
+/* Ритм недели */
+.wk-wrap{overflow-x:auto;margin-top:14px}
+.wk{display:grid;grid-template-columns:44px repeat(5,minmax(150px,1fr));min-width:820px}
+.wk .dh{padding:6px 8px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-strong)}
+.wk .hours{position:relative}
+.wk .hours span{position:absolute;right:6px;transform:translateY(-50%);font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+.wk .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hr) - 1px),var(--line) calc(var(--hr) - 1px),var(--line) var(--hr))}
+.ev{position:absolute;border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid transparent;text-align:left}
+.ev b{display:block;font-weight:600}
+.ev .mono{font-size:10.5px;opacity:.8}
+.ev.m-int{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.ev.m-push{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.ev.m-pull{background:var(--violet-soft);border-color:color-mix(in srgb,var(--violet) 35%,transparent)}
+.ev.alt{border-style:dashed;border-width:1.5px}
+.ev:hover,.ev.cur{outline:2px solid var(--accent);outline-offset:-1px}
+.ev .tx{color:var(--ink)}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.box h3{margin:0 0 8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+.lnk{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;text-align:left;font-weight:600}
+.lnk:hover{text-decoration:underline}
+
+/* Хронология */
+.tl-wrap{overflow-x:auto;margin-top:14px}
+.strip{position:relative;min-width:900px;height:150px;border-bottom:1px solid var(--line-strong)}
+.strip .ph{position:absolute;top:0;height:18px;border-radius:4px;font-size:11px;font-weight:600;padding:1px 6px;white-space:nowrap;overflow:hidden;background:var(--surface-2);color:var(--ink-2)}
+.strip .ph.now{background:var(--warn-soft);color:var(--warn)}
+.wbar{position:absolute;bottom:0;height:64px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.wbar span{display:block;background:color-mix(in srgb,var(--accent) 45%,var(--bg));border-radius:3px 3px 0 0}
+.wbar.soon span{background:var(--warn)}
+.wbar em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--ink-2)}
+.wbar:hover span{background:var(--accent)}
+.mile{position:absolute;top:22px;bottom:0;border-left:1px dashed var(--line-strong);pointer-events:none}
+.mile span{position:absolute;top:0;left:3px;font-size:11px;white-space:nowrap;color:var(--ink-2);background:var(--bg);padding:0 3px}
+.mile span.lo{top:16px}
+.vline{position:absolute;top:20px;bottom:0;width:0;pointer-events:none}
+.vline.status{border-left:2px solid var(--warn)}
+.vline.fc{border-left:2px dashed var(--crit)}
+.vl{position:absolute;top:34px;left:4px;font-size:10.5px;font-weight:700;color:var(--warn);white-space:nowrap;background:var(--bg);padding:0 3px}
+.vl.r{left:auto;right:4px;color:var(--crit)}
+.agenda{display:grid;gap:10px;margin-top:14px}
+.wkh{font-size:12.5px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.wkh b{color:var(--ink);font-family:var(--f-mono)}
+.wkh.now{color:var(--warn)}
+.nowtag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--warn-soft);color:var(--warn);margin-left:4px}
+.wkblk.quiet{opacity:.85}
+.wkblk.quiet .small{padding:6px 0 0}
+.agl{display:grid}
+.ag{display:grid;grid-template-columns:96px 18px minmax(0,1fr) minmax(0,220px);gap:10px;align-items:start;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px;cursor:pointer}
+.ag:hover{background:var(--surface)} .ag.cur{background:var(--accent-soft)}
+.ag.past{opacity:.5}
+.ag.soon .agd b{color:var(--warn)}
+.agd{display:grid}
+.agt .sub{display:block}
+.dot2{display:block;width:11px;height:11px;margin-top:4px;border-radius:2px;transform:rotate(45deg)}
+.dot2.m-int{background:var(--ok)} .dot2.m-push{background:var(--accent)} .dot2.m-pull{background:var(--violet)}
+.tag.mile-t{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:640px){.ag{grid-template-columns:80px 14px minmax(0,1fr)}.ag .aga{grid-column:3}}
+
+/* Матрица */
+table.mx{min-width:1200px}
+.mx th.c{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:none;letter-spacing:0;font-size:11.5px;padding:8px 4px;height:250px;vertical-align:bottom;cursor:pointer;white-space:nowrap}
+.mx th.c:hover{color:var(--accent)}
+.mx th.c .mono{color:var(--ink-3)}
+.mx td.c{text-align:center;padding:5px 2px;border-left:1px solid var(--line);min-width:28px}
+.mx td.c.hit{cursor:pointer}
+.rk{display:inline-grid;place-items:center;min-width:22px;height:20px;border-radius:4px;font-size:11px;font-weight:700}
+.rk-A{background:var(--ink);color:var(--bg)}
+.rk-R{background:var(--accent);color:var(--bg)}
+.rk-C{background:var(--accent-soft);color:var(--accent)}
+.rk-I{border:1px solid var(--line-strong);color:var(--ink-2)}
+.rk-N{border:1px dotted var(--ink-3);color:var(--ink-3)}
+.who .rk{width:auto;min-width:16px;height:16px;font-size:10px;padding:0 3px}
+.mdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-top:4px}
+.mdot.m-int{background:var(--ok)} .mdot.m-push{background:var(--accent)} .mdot.m-pull{background:var(--violet)}
+.mx td.tot{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);text-align:center}
+.mx td.tot.lo{color:var(--warn);font-weight:700}
+.mx tr.row td:first-child,.mx thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.mx tr.row:hover td:first-child{background:var(--surface)}
+.mx .shn{white-space:nowrap}
+.chk-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.okline{color:var(--ok);font-weight:600}
+.warnline{color:var(--warn);font-weight:600}
+
+/* Правила */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}
+.ladder{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.step .lv{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-2);font-weight:700;font-family:var(--f-mono)}
+.step:nth-child(3) .lv{background:var(--warn-soft);color:var(--warn)}
+.step:nth-child(4) .lv,.step:nth-child(5) .lv{background:var(--crit-soft);color:var(--crit)}
+.step b{display:block}
+.thr{width:100%;font-size:13px}
+.thr td{padding:6px 6px 6px 0}
+.thr td:first-child{color:var(--ink-2)}
+.meth{display:grid;gap:8px}
+.meth div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start;font-size:13px}
+ol.gr{margin:0;padding-left:20px;display:grid;gap:7px;font-size:13.5px}
+
+/* Легенда */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px;padding-top:4px;color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .fine{margin-left:auto;color:var(--ink-3);font-size:12.5px}
+
+/* Карточка */
+.scrim{position:fixed;inset:0;background:rgba(20,16,4,.28);z-index:20}
+.card{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);border-left:1px solid var(--line-strong);box-shadow:var(--shadow);z-index:21;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.card-h{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.card-h .t{min-width:0;flex:1}
+.card-h h2{margin:2px 0 6px;font-size:19px;line-height:1.25;text-wrap:balance}
+.x{border:1px solid var(--line-strong);background:var(--bg);border-radius:8px;width:34px;height:34px;cursor:pointer;flex:none;font-size:18px;line-height:1}
+.card-b{overflow-y:auto;padding:14px 18px 22px;display:grid;gap:16px}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:7px 12px;font-size:13.5px}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0}
+.sec h4{margin:0 0 6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.sec p{margin:0}
+.sec ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.rcp{display:grid;gap:8px}
+.rc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:grid;gap:4px}
+.rc .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.rc .pref{color:var(--ink-2);font-size:12.5px}
+.rc .pref b{color:var(--ink);font-weight:600}
+.rc .mail{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.copy{border:1px solid var(--line-strong);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+.rl{background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:9px 11px;font-size:13.5px}
+.rl b{color:var(--warn)}
+.qst{border:1px dashed var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px}
+.qst b{color:var(--accent)}
+.evl{display:grid;gap:5px;font-size:13px}
+.evl div{display:flex;gap:8px}
+.evl .mono{font-weight:700;min-width:46px}
+.evl .past{color:var(--ink-3)}
+.fict{font-size:11.5px;color:var(--ink-3)}
+
+@media (max-width:820px){
+  .legend .fine{margin-left:0}
+  #q{width:100%}
+  .bar .field.grow{flex:1 1 100%}
+  .meth div{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+table.lg{min-width:640px}.lgst{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.lgst.ok{color:var(--ok);background:var(--ok-soft)}.lgst.warn{color:var(--warn);background:var(--warn-soft)}.lgst.crit{color:var(--crit);background:var(--crit-soft)}
+</style>
+
+<header class="head">
+  <div class="logo" role="img" aria-label="Логотип PMO"></div>
+  <div class="head-main">
+    <div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Собственность компании Altavera · Приватно<span class="doctype">План коммуникаций</span></div>
+    <h1>План коммуникаций · «OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h1>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<div class="bar" role="toolbar" aria-label="Виды и фильтры">
+  <div class="seg" id="views">
+    <button type="button" data-v="plan">План</button>
+    <button type="button" data-v="week">Ритм недели</button>
+    <button type="button" data-v="timeline">Хронология</button>
+    <button type="button" data-v="matrix">RACI</button>
+    <button type="button" data-v="log">Журнал</button>
+    <button type="button" data-v="rules">Правила</button>
+  </div>
+  <div class="seg" id="meth">
+    <button type="button" data-m="all">Все</button>
+    <button type="button" data-m="int">Interactive</button>
+    <button type="button" data-m="push">Push</button>
+    <button type="button" data-m="pull">Pull</button>
+  </div>
+  <label class="field grow"><input class="inp" id="q" type="search" placeholder="Поиск: стейкхолдер, канал, CR, SH-…" autocomplete="off"></label>
+  <label class="field"><select class="inp" id="grp" aria-label="Группа"></select></label>
+  <label class="chk"><input type="checkbox" id="soon"> Только ближайшие 3 дня</label>
+</div>
+
+<main class="work" id="work"></main>
+<footer class="legend" id="legend"></footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="card" id="card" hidden aria-label="Карточка коммуникации"></aside>
+
+<script src="data/project.js" charset="utf-8"></script>
+<script src="data/plan.js" charset="utf-8"></script>
+<script src="data/stakeholders.js" charset="utf-8"></script>
+<script src="data/comms.js" charset="utf-8"></script>
+<script src="data/risks.js" charset="utf-8"></script>
+<script src="data/risks-view.js" charset="utf-8"></script>
+<script src="data/benefits.js" charset="utf-8"></script>
+<script src="js/status.js" charset="utf-8"></script>
+<script src="js/shell.js" charset="utf-8"></script>
+<script>
+/* favicon: link[rel=icon] учитывается только в <head>, поэтому вставляем его туда */
+(()=>{try{document.querySelectorAll('link[rel~="icon"]').forEach(n=>n.remove());const l=document.createElement("link");l.rel="icon";l.type="image/png";l.href="data:image/png;base64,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";document.head.appendChild(l);}catch(e){}})();
+</script>
+<script>
+const {PROJECT,SH,SHM,STRAT,METH,CONF,GROUPS,PHASES,CR,C,RACI,roles,RL,RS,MON,WD,dDate,wdOf,fmt,sd,MILES,LOG,MUST_SH,isMust,PROC}=OT_COMMS;
+const st={view:"plan",m:"all",q:"",g:-1,soon:false,closed:new Set(),open:null};
+try{const v=localStorage.getItem("ot-cp-closed");if(v)JSON.parse(v).forEach(x=>st.closed.add(x))}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isSoon=c=>c.nx&&c.nx.d<=PROJECT.status+3;
+function list(){const q=st.q.trim().toLowerCase();
+  return C.filter(c=>(st.m==="all"||c.m===st.m)&&(st.g<0||c.g===st.g)&&(!st.soon||isSoon(c))&&
+   (!q||[c.id,c.name,c.goal,c.ch,c.fr,c.cr.join(" "),c.wbs.join(" "),...roles(c).map(([i])=>i+" "+SHM[i].short+" "+SHM[i].name+(SHM[i].ct?" "+SHM[i].ct.n:""))].join(" ").toLowerCase().includes(q)));}
+
+const mp=k=>`<span class="pill m-${k}">${METH[k]}</span>`;
+const sp=k=>`<span class="pill s-${k}">${STRAT[k]}</span>`;
+const cfp=k=>`<span class="cf cf-${k}">${CONF[k]}</span>`;
+const rk=r=>`<span class="rk rk-${r}">${RS[r]}</span>`;
+const whoChip=(id,r)=>`<span class="who r-${r}" title="${esc(SHM[id].name)} · ${RL[r]}">${rk(r)}<span class="mono">${id.slice(3)}</span>${esc(SHM[id].short)}</span>`;
+const toList=c=>[...c.R.filter(i=>i!==c.A).map(i=>[i,"u"]),...c.Cn.map(i=>[i,"u"]),...c.I.map(i=>[i,"r"]),...c.N.map(i=>[i,"m"])];
+const PT={u:"участник",r:"получатель",m:"наблюдаем"};
+const plainChip=(id,t)=>`<span class="who p-${t}" title="${esc(SHM[id].name)} · ${PT[t]}"><span class="mono">${id.slice(3)}</span>${esc(SHM[id].short)}</span>`;
+const aName=c=>{const s=SHM[c.A];return s.ct&&!/Секретар/.test(s.ct.n)?`${esc(s.ct.n)}<div class="small">${esc(s.short)}</div>`:esc(s.short);};
+const nxCell=c=>c.nx?`<div class="nx ${c.nx.d<=PROJECT.status+3?"soon":""}"><span class="dd">Д${c.nx.d}</span>${esc(c.nx.t)}</div>`:`<div class="nx none">по событию</div>`;
+
+function facts(){const n=C.length,reg=C.filter(c=>c.wk.length).length,cov=new Set();C.forEach(c=>roles(c).forEach(([i])=>cov.add(i)));
+  const soonN=C.filter(c=>c.ev.some(e=>e.d>PROJECT.status&&e.d<=PROJECT.status+3)).length;
+  const cnt=k=>C.filter(c=>c.m===k).length;
+  $("#facts").innerHTML=`<span>Коммуникаций <b>${n}</b>: регулярных <b>${reg}</b>, по событию <b>${n-reg}</b></span>
+  <span>Охват реестра <b>${SH.filter(s=>cov.has(s.id)).length}/${SH.length}</b></span>
+  <span>Interactive <b>${cnt("int")}</b> · Push <b>${cnt("push")}</b> · Pull <b>${cnt("pull")}</b></span>
+  <span>Спонсор <b>Андрей Волков</b> · заказчик <b>совет директоров Altavera</b> (председатель <b>Елена Гордеева</b>) · РП <b>Ксения</b></span>
+  <span>Статус <b>Д${PROJECT.status}</b> · ${fmt(PROJECT.status)} ${dDate(PROJECT.status).getFullYear()}</span>
+  <span class="w">Разовых событий в ближайшие 3 дня: <b>${soonN}</b></span>`;}
+
+function plan(){const rows=list();
+  let h=`<div class="tw"><table class="plan"><thead><tr><th>ID</th><th>Что и зачем</th><th>Кому</th><th>Метод</th><th>Канал и формат</th><th>Частота</th><th>Владелец</th><th>Ближайшая</th><th>Уровень</th></tr></thead><tbody>`;
+  GROUPS.forEach((gname,gi)=>{const g=rows.filter(c=>c.g===gi);if(!g.length)return;const cl=st.closed.has(gi);
+    h+=`<tr class="grp ${cl?"closed":""}" data-g="${gi}"><td colspan="9"><span class="chev">▾</span>${esc(gname)}<span class="cnt">${g.length}</span></td></tr>`;
+    if(!cl)g.forEach(c=>{h+=`<tr class="row ${st.open===c.id?"cur":""}" data-id="${c.id}" tabindex="0">
+      <td class="id mono">${c.id}</td>
+      <td><div class="nm">${esc(c.name)}</div><div class="sub">${esc(c.goal)}</div></td>
+      <td><div class="tags" style="max-width:34ch">${toList(c).map(([i,t])=>plainChip(i,t)).join("")}</div></td>
+      <td>${mp(c.m)}</td>
+      <td class="small" style="max-width:26ch">${esc(c.ch)}</td>
+      <td class="freq"><b>${esc(c.fr)}</b><div class="small">${esc(c.when)}${c.dur!=="—"?" · "+esc(c.dur):""}</div></td>
+      <td class="small" style="color:var(--ink);max-width:18ch">${aName(c)}</td>
+      <td>${nxCell(c)}</td><td>${cfp(c.cf)}</td></tr>`;});});
+  if(!rows.length)h+=`<tr><td colspan="9" class="small" style="padding:24px 8px">Нет коммуникаций под эти фильтры. Сбросьте поиск, метод или группу.</td></tr>`;
+  return h+`</tbody></table></div>`;}
+
+const tm=t=>{const[a,b]=t.split(":");return+a*60+ +b;};
+function week(){const rows=list(),H0=8*60,H1=17*60,PX=1.1,hr=60*PX;
+  const days=[[],[],[],[],[]];
+  rows.forEach(c=>c.wk.forEach(w=>{(w.d==="all"?[0,1,2,3,4]:[w.d]).forEach(d=>days[d].push({c,w,s:tm(w.t),e:tm(w.t)+Math.max(w.min,25)}));}));
+  const dn=["Понедельник","Вторник","Среда","Четверг","Пятница"];
+  let hh=`<div class="hours" style="height:${(H1-H0)*PX}px">`;for(let x=H0;x<H1;x+=60)hh+=`<span style="top:${(x-H0)*PX}px">${x/60}:00</span>`;hh+="</div>";
+  let cols="";days.forEach(list=>{list.sort((a,b)=>a.s-b.s);const lanes=[];list.forEach(it=>{let l=lanes.findIndex(e=>e<=it.s);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=it.e;it.l=l;});
+    list.forEach(it=>{it.n=Math.max(...list.filter(o=>o.s<it.e&&o.e>it.s).map(o=>o.l))+1;});
+    cols+=`<div class="col" style="height:${(H1-H0)*PX}px;--hr:${hr}px">`+list.map(it=>{const w=100/it.n;
+      return`<button type="button" class="ev m-${it.c.m} ${it.w.alt?"alt":""} ${st.open===it.c.id?"cur":""}" data-id="${it.c.id}" style="top:${(it.s-H0)*PX+1}px;height:${(it.e-it.s)*PX-2}px;left:calc(${it.l*w}% + 3px);width:calc(${w}% - 6px)" title="${esc(it.c.name)} · ${it.w.t}${it.w.alt?" · раз в 2 недели / в периоды":""}"><span class="tx"><span class="mono">${it.w.t}</span> <b>${esc(it.c.name)}</b></span></button>`}).join("")+`</div>`;});
+  const nonweek=rows.filter(c=>!c.wk.length&&c.fr.startsWith("Ежемесячно"));
+  const evs=rows.filter(c=>!c.wk.length&&!c.fr.startsWith("Ежемесячно"));
+  return`<p class="note">Регулярные коммуникации на обычной рабочей неделе фазы 4. Пунктир — раз в две недели или только в периоды закупок. Комплаенсу удобно 8:00–9:00, поэтому стендап стоит после утренней сверки счетов. Разовые события — на вкладке «Хронология».</p>
+  <div class="wk-wrap"><div class="wk"><div class="dh"></div>${dn.map(d=>`<div class="dh">${d}</div>`).join("")}${hh}${cols}</div></div>
+  <div class="after"><div class="box"><h3>Ежемесячно</h3><ul>${nonweek.map(c=>`<li><button type="button" class="lnk" data-id="${c.id}">${c.id}</button> ${esc(c.name)} · <span class="small">${esc(c.when)}</span></li>`).join("")||`<li class="small">—</li>`}</ul></div>
+  <div class="box"><h3>По событию и на вехах</h3><ul>${evs.map(c=>`<li><button type="button" class="lnk" data-id="${c.id}">${c.id}</button> ${esc(c.name)}</li>`).join("")}</ul></div></div>`;}
+
+/* Хронология: полоса-обзор + повестка по неделям */
+function timeline(){const rows=list(),A=38,B=100,x=d=>((d-A)/(B-A)*100).toFixed(2)+"%";
+  const evs=[];rows.forEach(c=>c.ev.forEach(e=>evs.push({...e,c})));evs.sort((a,b)=>a.d-b.d||a.c.id.localeCompare(b.c.id));
+  const weeks=[];for(let d=A;d<B;d++){if(wdOf(d)===0||d===A)weeks.push({a:d,b:Math.min(d+4-wdOf(d),B-1),list:[]});}
+  evs.forEach(e=>{const w=weeks.find(w=>e.d>=w.a&&e.d<=w.b);if(w)w.list.push(e);});
+  const regN=rows.filter(c=>c.wk.length).length;
+  const max=Math.max(1,...weeks.map(w=>w.list.length));
+  let strip=PHASES.map(p=>`<div class="ph ${p.now?"now":""}" style="left:${x(p.a)};width:calc(${x(p.b+1)} - ${x(p.a)} - 2px)">${p.k} · ${p.n}</div>`).join("");
+  strip+=weeks.map(w=>`<button type="button" class="wbar ${w.list.some(e=>e.d>PROJECT.status&&e.d<=PROJECT.status+3)?"soon":""}" data-week="${w.a}" style="left:calc(${x(w.a)} + 2px);width:calc(${x(w.b+1)} - ${x(w.a)} - 4px)" title="Д${w.a}–Д${w.b}: событий ${w.list.length}"><span style="height:${w.list.length?Math.max(10,w.list.length/max*100):0}%"></span><em>${w.list.length||""}</em></button>`).join("");
+  strip+=MILES.map((m,k)=>`<div class="mile" style="left:${x(m.d+.5)}"><span class="${k%2?"lo":""}">◆ Д${m.d} ${esc(m.t)}</span></div>`).join("");
+  strip+=`<div class="vline status" style="left:${x(PROJECT.status+.5)}"><span class="vl">Д${PROJECT.status} сейчас</span></div><div class="vline fc" style="left:${x(PROJECT.fc+.5)}"><span class="vl r">прогноз Д${PROJECT.fc}</span></div>`;
+  let agenda="";
+  weeks.forEach(w=>{const ph=PHASES.find(p=>w.a>=p.a&&w.a<=p.b);const now=PROJECT.status>=w.a&&PROJECT.status<=w.b;
+    const head=`<div class="wkh ${now?"now":""}" id="w${w.a}"><b>Д${w.a}–Д${w.b}</b> · ${sd(w.a)} – ${sd(w.b)}${ph?` · ${ph.k}`:w.a>94?" · после Baseline 2":""}${now?` <span class="nowtag">текущая неделя</span>`:""}</div>`;
+    if(!w.list.length){agenda+=`<div class="wkblk quiet">${head}<div class="small">Разовых событий нет. Работают регулярные коммуникации: ${regN} по ритму недели.${w.a>PROJECT.base?" Эта неделя появляется, только если проект сдвинется до прогноза Д"+PROJECT.fc+".":""}</div></div>`;return;}
+    agenda+=`<div class="wkblk">${head}<div class="agl">${w.list.map(e=>{const past=e.d<=PROJECT.status,soon=!past&&e.d<=PROJECT.status+3,mi=MILES.find(m=>m.d===e.d);
+      return`<button type="button" class="ag ${past?"past":""} ${soon?"soon":""} ${st.open===e.c.id?"cur":""}" data-id="${e.c.id}">
+       <span class="agd"><span class="mono"><b>Д${e.d}</b></span><span class="small">${fmt(e.d)}</span></span>
+       <span class="agm"><span class="dot2 m-${e.c.m}"></span></span>
+       <span class="agt"><span class="small mono">${e.c.id}</span> <b>${esc(e.c.name)}</b>${e.x?` <span class="tag">внеочередная</span>`:""}${mi?` <span class="tag mile-t">веха: ${esc(mi.t)}</span>`:""}<span class="sub" style="max-width:none">${esc(e.t)}</span></span>
+       <span class="aga small">A: ${esc(SHM[e.c.A].short)}${e.c.I.length?`<br>I: ${e.c.I.map(i=>esc(SHM[i].short)).join(", ")}`:""}</span></button>`;}).join("")}</div></div>`;});
+  return`<p class="note">Сверху — обзор: фазы, вехи и сколько разовых событий приходится на каждую неделю (клик по столбику прокручивает к неделе). Ниже — повестка по неделям. Регулярные встречи сюда не входят, они на вкладке «Ритм недели»; здесь только разовые события и внеочередные встречи. Заседание совета стоит на Д${PROJECT.base} по Baseline 2, прогноз окончания по Ганту — Д${PROJECT.fc}.</p>
+  <div class="tl-wrap"><div class="strip">${strip}</div></div>
+  <div class="agenda">${agenda}</div>`;}
+
+const proles=p=>[[p.A,"A"],...p.R.map(i=>[i,"R"]),...p.Cn.map(i=>[i,"C"]),...p.I.map(i=>[i,"I"]),...p.N.map(i=>[i,"N"])];
+function plist(){const q=st.q.trim().toLowerCase();
+  return PROC.filter(p=>!q||[p.id,p.name,p.fr,p.goal||"",p.com.join(" "),p.wbs.join(" "),...proles(p).map(([i])=>i+" "+SHM[i].short+" "+SHM[i].name)].join(" ").toLowerCase().includes(q));}
+function matrix(){const rows=plist();const cell={};rows.forEach(p=>proles(p).forEach(([i,r])=>{if(r!=="N")cell[i+"|"+p.id]=r;}));
+  const bad=PROC.filter(p=>p.Aall.length!==1);
+  const inP=(s)=>PROC.some(p=>proles(p).some(([i,r])=>i===s.id&&r!=="N"));
+  const shRows=SH.filter(s=>inP(s));
+  let h=`<p class="note">Матрица RACI для <b>повторяющихся процессов</b>. В каждом столбце обязательно один <b>A</b>; «A/R» не пишем: A сам выполняет работу, если <b>R</b> не назначен.</p>
+  <div class="tw" style="margin-top:10px"><table class="mx"><thead><tr><th>Стейкхолдер</th><th>Стратегия</th>${rows.map(p=>`<th class="c" data-id="${p.id}" title="${esc(p.name)} · ${esc(p.fr)}"><span class="mono">${p.id.slice(2)}</span> ${esc(p.name.length>32?p.name.slice(0,31)+"…":p.name)} ${p.m?`<span class="mdot m-${p.m}"></span>`:`<span class="mdot" style="background:var(--warn)" title="Процесс, а не коммуникация"></span>`}</th>`).join("")}<th>A+R</th><th>C+I</th></tr></thead><tbody>`;
+  shRows.forEach(s=>{let ar=0,ci=0;const tds=rows.map(p=>{const r=cell[s.id+"|"+p.id];if(r==="A"||r==="R")ar++;else if(r)ci++;return`<td class="c ${r?"hit":""}" ${r?`data-id="${p.id}" title="${esc(RL[r])}: ${esc(p.name)}"`:""}>${r?rk(r):""}</td>`}).join("");
+    h+=`<tr class="row"><td class="shn"><span class="id mono">${s.id}</span> ${esc(s.short)}</td><td>${sp(s.st)}</td>${tds}<td class="tot">${ar||""}</td><td class="tot">${ci||""}</td></tr>`;});
+  if(!rows.length)h+=`<tr><td colspan="4" class="small" style="padding:24px 8px">Нет процессов под этот поиск.</td></tr>`;
+  h+=`</tbody></table></div>`;
+  const loadA=SH.map(s=>({s,n:PROC.filter(p=>p.A===s.id).length})).filter(o=>o.n).sort((a,b)=>b.n-a.n);
+  const newP=PROC.filter(p=>!p.com.length);
+  h+=`<div class="chk-list">
+  <div class="box"><h3>Правило A</h3>${bad.length?`<p class="warnline">Нарушено в: ${bad.map(p=>p.id).join(", ")}</p>`:`<p class="okline">У всех ${PROC.length} процессов ровно один A.</p>`}</div>
+  <div class="box"><h3>Не коммуникации, а процессы</h3><p class="small">${newP.map(p=>`<button type="button" class="lnk" data-id="${p.id}">${p.id} ${esc(p.name)}</button>`).join("<br>")}<br>Их нет в плане коммуникаций, но они повторяются и затрагивают несколько сторон. Отмечены оранжевой точкой над столбцом.</p></div>
+  <div class="box"><h3>Кто чаще всего A</h3><p class="small">${loadA.map(o=>`${esc(o.s.short)} — <b>${o.n}</b>`).join(" · ")}. Если почти всё замкнуто на РП, это риск: что можно делегировать?</p></div></div>`;
+  return h;}
+function procCard(p){const el=$("#card"),sc=$("#scrim");
+  const coms=p.com.map(id=>C.find(c=>c.id===id));
+  const recip=proles(p).map(([i,r])=>{const s=SHM[i];return`<div class="rc"><div class="top"><span>${rk(r)} <span class="id mono">${i}</span> <b>${esc(s.name)}</b></span><span class="tags">${sp(s.st)}</span></div><div class="small">${esc(RL[r])}</div></div>`}).join("");
+  el.innerHTML=`<div class="card-h"><div class="t"><div class="eyebrow">${p.id} · процесс в матрице RACI</div><h2>${esc(p.name)}</h2>
+    <div class="tags">${p.m?mp(p.m):`<span class="tag" style="background:var(--warn-soft);color:var(--warn)">Процесс, не коммуникация</span>`}<span class="tag">${esc(p.fr)}</span></div></div>
+    <button type="button" class="x" id="close" aria-label="Закрыть">×</button></div>
+   <div class="card-b">
+    <dl class="kv">${p.goal?`<dt>Зачем</dt><dd>${esc(p.goal)}</dd>`:""}<dt>Отвечает (A)</dt><dd>${aName(p)}</dd><dt>Частота</dt><dd>${esc(p.fr)}</dd>
+     ${p.wbs.length?`<dt>Связь с ИСР</dt><dd><div class="tags">${p.wbs.map(w=>`<span class="tag mono">${w}</span>`).join("")}</div></dd>`:""}
+     ${coms.length?`<dt>В плане коммуникаций</dt><dd>${coms.map(c=>`<button type="button" class="lnk" data-open="${c.id}">${c.id} ${esc(c.name)}</button>`).join("<br>")}</dd>`:""}</dl>
+    ${p.steps?`<div class="sec"><h4>Как устроено</h4><ul>${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+    ${p.rule?`<div class="rl"><b>Почему так.</b> ${esc(p.rule)}</div>`:""}
+    <div class="sec"><h4>RACI</h4><div class="rcp">${recip}</div></div>
+   </div>`;
+  el.hidden=false;sc.hidden=false;$("#close").focus();}
+
+/* Журнал исполнения: что из плана проведено, перенесено или пропущено */
+function logView(){const LS={held:["проведено","ok"],moved:["перенесено","warn"],missed:["пропущено","crit"]};
+  const rows=[...LOG].sort((a,b)=>b.d-a.d);
+  return `<p class="note" style="margin:0 0 12px">Журнал за последние две недели до статуса Д${PROJECT.status}. Пропуск обязательной коммуникации (со спонсором, советом директоров или регулятором) зажигает красный светофор портала, любой другой пропуск или перенос — жёлтый.</p>
+  <div class="tw"><table class="lg"><thead><tr><th>День</th><th>Коммуникация</th><th>Итог</th><th>Комментарий</th></tr></thead><tbody>${rows.map(l=>{const x=LS[l.st];
+   return `<tr class="row" data-id="${l.id}" tabindex="0"><td class="mono">Д${l.d}</td><td><b>${esc(l.com.name)}</b><div class="small">${l.id}${isMust(l.com)?" · обязательная":""}</div></td>
+   <td><span class="lgst ${x[1]}">${x[0]}${l.st==="moved"?" на Д"+l.to:""}</span></td><td class="small">${esc(l.note||"—")}</td></tr>`}).join("")}</tbody></table></div>`;}
+function rules(){const cnt=k=>C.filter(c=>c.m===k).length;
+  return`<div class="rules">
+  <div class="box"><h3>Роли RACI в этом плане</h3><div class="meth">
+   <div>${rk("A")}<span><b>Accountable.</b> Отвечает за то, что коммуникация состоялась и дошла. Обязателен и всегда один. Сам выполняет работу, если R не назначен, поэтому «A/R» не пишем.</span></div>
+   <div>${rk("R")}<span><b>Responsible.</b> Готовит материал и проводит встречу или рассылку вместо A или вместе с ним.</span></div>
+   <div>${rk("C")}<span><b>Consulted.</b> Даёт вход или согласует до отправки; на встречах — активный участник.</span></div>
+   <div>${rk("I")}<span><b>Informed.</b> Получает информацию: письмо, отчёт, решение.</span></div>
+   <div>${rk("N")}<span>Вне RACI. Стейкхолдер, за которым проект только наблюдает.</span></div></div></div>
+  <div class="box"><h3>Методы коммуникаций (PMBOK)</h3><div class="meth">
+   <div>${mp("int")}<span>Двусторонний обмен в реальном времени: встречи, созвоны, 1:1. Для решений, конфликтов и Manage closely. В плане: <b>${cnt("int")}</b>.</span></div>
+   <div>${mp("push")}<span>Отправляем адресату: письма, отчёты, сводки. Отправка не означает, что прочитали. В плане: <b>${cnt("push")}</b>.</span></div>
+   <div>${mp("pull")}<span>Информация лежит в доступном месте, адресат забирает сам: журналы, мониторинг. В плане: <b>${cnt("pull")}</b>.</span></div></div></div>
+  <div class="box"><h3>Уровни доступа к информации</h3><div class="meth">
+   <div>${cfp(0)}<span>Для всех сотрудников Altavera, связанных с проектом.</span></div>
+   <div>${cfp(1)}<span>Только адресатам. Финансы, решения CR, личные беседы, материалы совета, данные клиентов.</span></div>
+   <div>${cfp(2)}<span>Можно публиковать. Только после визы юристов и согласования ключевых сообщений с PR.</span></div></div></div>
+  <div class="box"><h3>Лестница эскалации</h3><div class="ladder">
+   <div class="step"><span class="lv">1</span><div><b>Команда</b><span class="small">Решаем на стендапе или сразу после. Срок — тот же день.</span></div></div>
+   <div class="step"><span class="lv">2</span><div><b>Руководитель проекта — Ксения</b><span class="small">Если исполнитель не может снять блокер сам. Срок — тот же день.</span></div></div>
+   <div class="step"><span class="lv">3</span><div><b>Спонсор — Андрей Волков</b><span class="small">Выход за пороги ниже. Срок — 24 часа, звонок + письменное резюме.</span></div></div>
+   <div class="step"><span class="lv">4</span><div><b>Совет по изменениям</b><span class="small">Если решение меняет Baseline: сроки, бюджет или содержание. Только через форму CR.</span></div></div>
+   <div class="step"><span class="lv">5</span><div><b>CEO — Ирина Ланская, через спонсора</b><span class="small">Конфликт с другим департаментом, например открытие счетов в брокерском подразделении.</span></div></div>
+  </div></div>
+  <div class="box"><h3>Пороги для эскалации спонсору</h3><table class="thr"><tbody>
+   <tr><td>Сроки</td><td>Сдвиг задачи критического пути больше чем на 3 раб. дня</td></tr>
+   <tr><td>Бюджет</td><td>Отклонение больше 5 % или любое списание из резерва</td></tr>
+   <tr><td>Счета клиентов</td><td>Любой стоп-фактор: сначала комплаенс и архитектор в течение часа, затем спонсор</td></tr>
+   <tr><td>Регуляторы</td><td>Замечание регулятора или финмониторинга</td></tr>
+   <tr><td>Люди</td><td>Перегруз ключевого исполнителя дольше недели</td></tr>
+   <tr><td>Репутация</td><td>Всплеск негатива после выхода промо-ролика</td></tr></tbody></table></div>
+  <div class="box"><h3>Правила проекта</h3><ol class="gr">
+   <li>Устная договорённость с брокерским подразделением — письмо с итогами в тот же день.</li>
+   <li>Решение Совета по изменениям доходит до инициатора лично, а затем в рассылке всем затронутым.</li>
+   <li>Идеи CEO записываем и проводим через запрос на изменение.</li>
+   <li>Перед каждым заседанием совета — встреча спонсора с председателем 1:1.</li>
+   <li>Ничего не публикуется без визы юристов: сначала патентная заявка, потом промо-ролик.</li>
+   <li>Сложные разговоры с людьми — только 1:1, не в общем чате.</li>
+   <li>Конкурентам и стартапам проект ничего не сообщает.</li></ol></div>
+  <div class="box"><h3>Когда пересматривать план</h3><ol class="gr">
+   <li>На каждой вехе: 4.1.8, 5.3, 5.4.</li>
+   <li>При появлении нового стейкхолдера в реестре: например, второй QA-инженер после CR-005.</li>
+   <li>Когда стейкхолдер смещается по матрице: СМИ и общества защиты инвесторов после выхода промо-ролика.</li>
+   <li>Если адресат жалуется, что узнаёт новости последним.</li></ol></div>
+  </div>`;}
+
+function legend(){const v=st.view;let h="";
+  if(v!=="rules")h+=["int","push","pull"].map(mp).join("");
+  if(v==="matrix")h+=["A","R","C","I","N"].map(r=>`<span>${rk(r)}${{A:"отвечает (и выполняет)",R:"готовит и проводит",C:"даёт вход, согласует",I:"получает",N:"только наблюдаем"}[r]}</span>`).join("");
+  if(v==="plan")h+=`<span><span class="who p-u">участник</span><span class="who p-r">получатель</span><span class="who p-m">наблюдаем</span></span><span><span class="nx soon"><span class="dd">Д43</span></span>ближайшие 3 дня</span>`;
+  if(v==="week")h+=`<span><span class="ev m-push alt" style="position:static;width:30px;height:14px"></span> раз в 2 недели / в периоды</span>`;
+  if(v==="timeline")h+=`<span><span class="tag">внеочередная</span> встреча вне ритма недели</span><span><span style="display:inline-block;width:0;height:14px;border-left:2px solid var(--warn)"></span> статус</span><span><span style="display:inline-block;width:0;height:14px;border-left:2px dashed var(--crit)"></span> прогноз окончания</span>`;
+  h+=`<span class="fine">Д1 = ${fmt(1)} ${dDate(1).getFullYear()} · рабочие дни проекта · клик открывает карточку</span>`;
+  $("#legend").innerHTML=h;}
+
+function card(){{const p=PROC.find(x=>x.id===st.open);if(p){procCard(p);return;}}
+  const c=C.find(x=>x.id===st.open),el=$("#card"),sc=$("#scrim");
+  if(!c){el.hidden=true;sc.hidden=true;return;}
+  const recip=roles(c).map(([i,r])=>{const s=SHM[i],ct=s.ct;
+    return`<div class="rc"><div class="top"><span>${rk(r)} <span class="id mono">${i}</span> <b>${esc(s.name)}</b></span><span class="tags">${sp(s.st)}</span></div>
+     <div class="small">${esc(RL[r])}</div>
+     ${r==="N"?"":ct?`<div class="pref">${esc(ct.n)} · предпочитает: <b>${esc(ct.ch)}</b>; удобно: ${esc(ct.tm)}</div>
+     <div class="mail"><span class="mono" style="user-select:all;font-size:12.5px">${esc(ct.mail)}</span><button type="button" class="copy" data-copy="${esc(ct.mail)}">Копировать</button></div>`:`<div class="pref">Прямого контакта в реестре нет: через ответственного — ${esc(s.own)}.</div>`}</div>`}).join("");
+  el.innerHTML=`<div class="card-h"><div class="t"><div class="eyebrow">${c.id} · ${esc(GROUPS[c.g])}</div><h2>${esc(c.name)}</h2>
+    <div class="tags">${mp(c.m)}${cfp(c.cf)}<span class="tag">${c.wk.length?"Регулярная":"По событию"}</span></div></div>
+    <button type="button" class="x" id="close" aria-label="Закрыть">×</button></div>
+   <div class="card-b">
+    <dl class="kv"><dt>Цель</dt><dd>${esc(c.goal)}</dd><dt>Отвечает (A)</dt><dd>${aName(c)}</dd><dt>Канал и формат</dt><dd>${esc(c.ch)}</dd>
+     <dt>Частота</dt><dd>${esc(c.fr)}</dd><dt>Когда</dt><dd>${esc(c.when)}</dd>${c.dur!=="—"?`<dt>Длительность</dt><dd>${esc(c.dur)}</dd>`:""}
+     <dt>Ближайшая</dt><dd>${c.nx?`<span class="mono"><b>Д${c.nx.d}</b></span> · ${fmt(c.nx.d)} · ${esc(c.nx.t)}`:"по событию"}</dd>
+     <dt>Результат</dt><dd>${esc(c.out)}</dd>
+     ${c.wbs.length?`<dt>Связь с ИСР</dt><dd><div class="tags">${c.wbs.map(w=>`<span class="tag mono">${w}</span>`).join("")}</div></dd>`:""}
+     ${c.cr.length?`<dt>Запросы</dt><dd><div class="tags">${c.cr.map(r=>`<span class="tag cr" title="${esc(CR[r])}">${r}</span>`).join("")}</div><div class="small" style="margin-top:3px">${c.cr.map(r=>esc(r+": "+CR[r])).join("<br>")}</div></dd>`:""}</dl>
+    <div class="sec"><h4>Повестка / содержание</h4><ul>${c.agenda.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
+    ${c.rule?`<div class="rl"><b>Правило.</b> ${esc(c.rule)}</div>`:""}
+    ${c.ev.length?`<div class="sec"><h4>Разовые точки в графике</h4><div class="evl">${c.ev.map(e=>`<div class="${e.d<=PROJECT.status?"past":""}"><span class="mono">Д${e.d}</span><span>${fmt(e.d)} · ${esc(e.t)}</span></div>`).join("")}</div></div>`:""}
+    <div class="sec"><h4>RACI и предпочтения из реестра</h4><div class="rcp">${recip}</div><div class="fict" style="margin-top:6px">Демо-данные: компания, имена и адреса вымышленные.</div></div>
+   </div>`;
+  el.hidden=false;sc.hidden=false;$("#close").focus();}
+
+function render(){
+  document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view));
+  document.querySelectorAll("#meth button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
+  const v=st.view;$("#work").innerHTML=v==="week"?week():v==="timeline"?timeline():v==="matrix"?matrix():v==="rules"?rules():v==="log"?logView():plan();
+  legend();card();}
+
+$("#grp").innerHTML=`<option value="-1">Все группы</option>`+GROUPS.map((g,i)=>`<option value="${i}">${g}</option>`).join("");
+const VIEWS=["plan","week","timeline","matrix","log","rules"];
+function fromHash(){let h=location.hash.slice(1);if(h==="raci")h="matrix";st.view=VIEWS.includes(h)?h:"plan";}
+fromHash();facts();render();
+addEventListener("hashchange",()=>{fromHash();render();});
+$("#views").onclick=e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.v==="matrix"?"raci":b.dataset.v;};
+$("#meth").onclick=e=>{const b=e.target.closest("button");if(b){st.m=b.dataset.m;render();}};
+$("#q").oninput=e=>{st.q=e.target.value;render();};
+$("#grp").onchange=e=>{st.g=+e.target.value;render();};
+$("#soon").onchange=e=>{st.soon=e.target.checked;render();};
+$("#work").addEventListener("click",e=>{
+  const g=e.target.closest("tr.grp");if(g){const i=+g.dataset.g;st.closed.has(i)?st.closed.delete(i):st.closed.add(i);
+    try{localStorage.setItem("ot-cp-closed",JSON.stringify([...st.closed]))}catch(_){}render();return;}
+  const wb=e.target.closest("[data-week]");if(wb){const t=document.getElementById("w"+wb.dataset.week);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return;}
+  const r=e.target.closest("[data-id]");if(r){st.open=r.dataset.id;render();}});
+$("#work").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("tr.row[data-id]");if(r){st.open=r.dataset.id;render();}}});
+function closeCard(){const id=st.open;st.open=null;render();const r=document.querySelector(`[data-id="${id}"]`);if(r)r.focus();}
+$("#scrim").onclick=closeCard;
+$("#card").addEventListener("click",e=>{if(e.target.id==="close")closeCard();const o=e.target.closest("[data-open]");if(o){st.open=o.dataset.open;render();return;}const b=e.target.closest(".copy");if(b){const t=b.dataset.copy;const done=()=>{b.textContent="Скопировано";setTimeout(()=>b.textContent="Копировать",1500)};try{navigator.clipboard.writeText(t).then(done,()=>sel(b))}catch(_){sel(b)}}});
+function sel(b){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const g=getSelection();g.removeAllRanges();g.addRange(r);}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open)closeCard();});
+</script>
+
+
+</body></html>

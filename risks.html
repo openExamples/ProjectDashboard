@@ -1,0 +1,599 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<ot-shell page="risks" bleed></ot-shell>
+<title>Реестр рисков «OneTrade»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: шапка проекта на светло-чёрной подложке → сводка → вкладки (реестр в формате слайда: качественный анализ · количественный · планирование реагирования; матрица и динамика; количественный анализ; моделирование; журнал проблем; правила) → вопросы для разбора. */
+:root{
+  --page:#36363c; --page-line:#4b4b53; --on-page:#efeef2; --on-page-2:#b7b6bf;
+  --doc:#1f7c78; --doc-on:#ffffff;
+  --paper:#ffffff; --paper-2:#f4f4f6; --line:#e3e3e8; --line-strong:#c9c9d1;
+  --ink:#1d1d22; --ink-2:#55555f; --ink-3:#8a8a95;
+  /* зоны значимости — как на слайде */
+  --z-watch:#cfe3c0; --z-watch-ink:#3d5a2a; --z-low:#5e9435; --z-org:#e3912b; --z-red:#a8321f; --z-esc:#141416; --z-on:#ffffff;
+  --t-lo:#e3efd9; --t-mid:#f8e3c4; --t-hi:#f3cfc7;
+  --ok:#2c8452; --ok-soft:#e2f2e8; --warn:#b07d10; --warn-soft:#f8eed6; --bad:#c23d2e; --bad-soft:#f9e2df;
+  --opp:#2a68b8; --opp-soft:#e0ebf8; --esc:#6b6b75; --esc-soft:#e6e6ea;
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+  --f-ui:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-doc:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#1c1c20; --page-line:#34343b; --on-page:#ecebf0; --on-page-2:#a5a4ae;
+  --doc:#5cc2bd; --doc-on:#10201f;
+  --paper:#26262b; --paper-2:#2d2d33; --line:#36363d; --line-strong:#4a4a53;
+  --ink:#ebeaf0; --ink-2:#b2b1bb; --ink-3:#83828c;
+  --z-watch:#2c3d24; --z-watch-ink:#b7d6a0; --z-low:#4f8a2b; --z-org:#c97a1c; --z-red:#a8321f; --z-esc:#000000; --z-on:#ffffff;
+  --t-lo:#25331e; --t-mid:#3a2e1a; --t-hi:#3d2420;
+  --ok:#67c993; --ok-soft:#1c3326; --warn:#e2b04c; --warn-soft:#3a2f17; --bad:#f1867a; --bad-soft:#3d1f1c;
+  --opp:#7fb0f0; --opp-soft:#1b2c42; --esc:#a8a8b3; --esc-soft:#33333a;
+  --shadow:0 18px 50px rgba(0,0,0,.55); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#1c1c20; --page-line:#34343b; --on-page:#ecebf0; --on-page-2:#a5a4ae;
+  --doc:#5cc2bd; --doc-on:#10201f;
+  --paper:#26262b; --paper-2:#2d2d33; --line:#36363d; --line-strong:#4a4a53;
+  --ink:#ebeaf0; --ink-2:#b2b1bb; --ink-3:#83828c;
+  --z-watch:#2c3d24; --z-watch-ink:#b7d6a0; --z-low:#4f8a2b; --z-org:#c97a1c; --z-red:#a8321f; --z-esc:#000000; --z-on:#ffffff;
+  --t-lo:#25331e; --t-mid:#3a2e1a; --t-hi:#3d2420;
+  --ok:#67c993; --ok-soft:#1c3326; --warn:#e2b04c; --warn-soft:#3a2f17; --bad:#f1867a; --bad-soft:#3d1f1c;
+  --opp:#7fb0f0; --opp-soft:#1b2c42; --esc:#a8a8b3; --esc-soft:#33333a;
+  --shadow:0 18px 50px rgba(0,0,0,.55); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+:focus-visible{outline:2px solid var(--doc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
+.wrapw{max-width:1320px;margin:0 auto}
+
+/* Шапка */
+.head{display:flex;gap:16px;align-items:center;color:var(--on-page)}
+.logo{width:64px;height:64px;flex:none;background:url(data:image/png;base64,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) center/contain no-repeat;filter:invert(1)}
+.head-main{min-width:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-page-2)}
+.eyebrow svg{width:12px;height:12px;fill:currentColor}
+.doctype{margin-left:6px;padding:2px 8px;border-radius:5px;background:var(--doc);color:var(--doc-on);letter-spacing:.06em}
+.head h1{margin:2px 0 4px;font-size:clamp(19px,2.6vw,26px);line-height:1.2;font-weight:600;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--on-page-2);font-size:13.5px}
+.facts b{color:var(--on-page);font-weight:600}
+
+/* Сводка */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;margin-top:18px;background:var(--page-line);border:1px solid var(--page-line)}
+.tile{background:var(--paper);padding:11px 14px;min-width:0}
+.tile .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.tile .v{font-size:21px;font-weight:600;line-height:1.25;margin-top:2px}
+.tile .s{font-size:12.5px;color:var(--ink-2)}
+.tile.alert .v{color:var(--bad)}
+button.tile{font:inherit;text-align:left;border:0;cursor:pointer;color:inherit}
+button.tile:hover{background:var(--paper-2)}
+
+/* Вкладки */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+.tabs button{font:inherit;font-size:13.5px;font-weight:500;border:1px solid var(--page-line);background:transparent;color:var(--on-page-2);padding:7px 14px;border-radius:7px 7px 0 0;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tabs button:hover{color:var(--on-page)}
+.tabs button[aria-selected="true"]:hover{color:var(--ink)}
+.panel{background:var(--paper);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,24px);min-height:200px}
+.panel h2{font-size:17px;margin:0 0 6px;font-weight:600}
+.panel h3{font-size:14.5px;margin:20px 0 6px;font-weight:600}
+.lead{color:var(--ink-2);max-width:86ch;margin:0 0 12px}
+.note{font-size:12.5px;color:var(--ink-2);max-width:90ch}
+
+/* Фильтры */
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;border-right:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);padding:5px 10px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bar input[type=search]{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line-strong);border-radius:7px;background:var(--paper);color:var(--ink);min-width:0;width:220px;max-width:100%}
+
+/* Таблица реестра */
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:left;padding:7px 8px;white-space:nowrap;vertical-align:bottom}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.c,th.c{text-align:center} td.r,th.r{text-align:right}
+table.reg{min-width:1500px;font-size:12.5px}
+table.reg td{border-left:1px dotted var(--line)}
+table.reg td:first-child{border-left:0}
+table.reg thead tr.g th{font-size:11px;color:var(--ink-2);text-align:center;padding:6px 8px 4px;border-bottom:3px dashed var(--ink)}
+table.reg thead tr.g th.gq{border-bottom-style:dotted}
+table.reg thead tr.g th.gr{border-bottom-style:solid}
+table.reg thead tr.g th.g0{border-bottom:0}
+table.reg thead tr.h th{border-bottom:1px solid var(--line-strong);white-space:normal;line-height:1.25}
+.sticky{position:sticky;left:0;background:var(--paper);z-index:1;min-width:210px;max-width:250px;box-shadow:1px 0 0 var(--line)}
+tr.row{cursor:pointer}
+tr.row:hover td:not(.sig):not(.pc):not(.ic),tr.row:hover .sticky{background:var(--paper-2)}
+tr.row.open td:not(.sig):not(.pc):not(.ic),tr.row.open .sticky{background:var(--paper-2)}
+.rt{font-weight:600;font-size:13px;line-height:1.3}
+.rid{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.rid .rk{color:var(--ink);font-weight:600}
+.desc{font-family:var(--f-doc);color:var(--ink-2);min-width:200px;max-width:260px}
+.pc,.ic{text-align:center;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;width:44px}
+.tlo{background:var(--t-lo)} .tmid{background:var(--t-mid)} .thi{background:var(--t-hi)}
+.sig{text-align:center;width:66px;font-size:17px;font-weight:600;color:var(--z-on);font-variant-numeric:tabular-nums}
+.sig small{display:block;font-size:10.5px;font-weight:600;line-height:1}
+.zw{background:var(--z-watch);color:var(--z-watch-ink)} .zl{background:var(--z-low)} .zo{background:var(--z-org)} .zr{background:var(--z-red)} .ze{background:var(--z-esc)}
+.zp{background:var(--opp);color:var(--paper)}
+.money{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;min-width:84px}
+.money .d{display:block;color:var(--ink-2);font-size:11.5px}
+.target{color:var(--ink-3);font-style:italic}
+.target .tg{display:block;font-size:10px;font-style:normal;letter-spacing:.05em;text-transform:uppercase}
+.dash{color:var(--ink-3);text-align:center}
+.planc{min-width:170px;max-width:220px}
+.trg{min-width:140px;max-width:180px;color:var(--ink-2)}
+.tac{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:0 6px;border-radius:4px;margin-right:4px;white-space:nowrap;border:1px solid currentColor;line-height:1.55}
+.tac.mit{color:var(--doc)} .tac.acc{color:var(--ink-2)} .tac.tra{color:var(--warn)} .tac.avo{color:var(--ok)} .tac.esc{color:var(--bad)} .tac.opp{color:var(--opp)}
+.prog{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
+.pbar{display:inline-flex;gap:2px}
+.pbar i{width:9px;height:9px;border-radius:2px;background:var(--line-strong)}
+.pbar i.done{background:var(--ok)} .pbar i.go{background:var(--warn)} .pbar i.late{background:var(--bad)}
+.late{color:var(--bad);font-weight:600}
+.ready{font-size:11px;white-space:nowrap;margin-top:3px;display:block}
+.ready.y{color:var(--ok)} .ready.n{color:var(--bad)}
+.acc2{display:block;font-size:11px;color:var(--ink-2);white-space:nowrap}
+tr.escrow td.esccell{background:var(--esc-soft);color:var(--ink);text-align:center;font-weight:600;letter-spacing:.02em}
+tr.escrow td.esccell span{display:block;font-weight:400;font-size:12px;color:var(--ink-2);margin-top:2px}
+.escst{font-size:12px;font-weight:600}
+.legend .escst{display:inline}
+.escpop{position:relative;display:inline-block;margin-top:6px;text-align:left}
+.escpop>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin:0}
+.escpop>summary::-webkit-details-marker{display:none}
+.escpop>summary:hover{text-decoration:underline}
+.escq{font-weight:400;opacity:.7}
+.escbox{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(100% + 6px);width:260px;max-width:70vw;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:6px;padding:9px 11px;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:0}
+.kv .escbox{left:0;transform:none}
+.esc-acc{color:var(--ok)} .esc-sent{color:var(--warn)} .esc-prop{color:var(--ink-3)} .esc-ret{color:var(--bad)}
+tr.grp td{padding:12px 8px 5px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--doc);border-bottom:1px solid var(--line-strong);background:var(--paper)}
+tr.grp td.sticky{background:var(--paper)}
+tr.watch td{color:var(--ink-3)}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink);background:var(--paper-2)}
+.trend{font-size:11px;display:block;line-height:1.2;margin-top:2px}
+.trend.up{color:var(--z-on)} .trend.down{color:var(--z-on)}
+.pill{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:999px;white-space:nowrap;font-weight:500;font-family:var(--f-ui);letter-spacing:0}
+.p-esc{background:var(--esc-soft);color:var(--ink-2)} .p-closed{background:var(--esc-soft);color:var(--ink-3)} .p-real{background:var(--bad-soft);color:var(--bad)} .p-zero{background:var(--bad-soft);color:var(--bad)} .p-watch{background:var(--z-watch);color:var(--z-watch-ink)} .p-new{background:var(--opp-soft);color:var(--opp)}
+
+/* Карточка */
+tr.det>td{background:var(--paper-2);padding:0 0 14px;border-left:0}
+.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 28px;padding:10px 16px 2px;position:sticky;left:0;max-width:min(1270px,calc(100vw - 48px))}
+.card .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 3px}
+.card p{margin:0 0 10px;max-width:74ch}
+.meta{font-family:var(--f-doc);font-size:14px;line-height:1.6}
+.meta b{font-family:var(--f-ui);font-weight:600;color:var(--doc);font-size:12.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin:0 0 10px}
+.kv dt{color:var(--ink-3)} .kv dd{margin:0}
+.acts{width:100%;font-size:12.5px;margin-bottom:10px;border:1px solid var(--line)}
+.acts td,.acts th{padding:5px 8px}
+.acts th{background:var(--paper);border-bottom:1px solid var(--line-strong)}
+.acts td{background:var(--paper)}
+.st{font-size:11.5px;white-space:nowrap;font-weight:500}
+.st.done{color:var(--ok)} .st.go{color:var(--warn)} .st.plan{color:var(--ink-3)} .st.late{color:var(--bad)} .st.wait{color:var(--opp)}
+.where{font-size:11px;white-space:nowrap;padding:0 5px;border-radius:4px;background:var(--paper-2);border:1px solid var(--line-strong);color:var(--ink-2)}
+.where.cr{border-color:var(--warn);color:var(--warn)}
+.chipline{display:flex;flex-wrap:wrap;gap:6px}
+.lk{font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--paper);border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.hist{display:flex;gap:6px;align-items:center;font-size:12px;flex-wrap:wrap}
+.hist .sigm{display:inline-block;min-width:30px;text-align:center;padding:1px 5px;border-radius:4px;color:var(--z-on);font-weight:600}
+
+/* Легенда */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 26px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);background:var(--paper-2);font-size:12.5px}
+.legend .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:4px}
+.legend .li{display:flex;gap:8px;align-items:center;margin:3px 0}
+.sw{display:inline-block;min-width:28px;height:18px;border-radius:3px;text-align:center;font-size:11px;font-weight:600;line-height:18px;color:var(--z-on)}
+
+/* Матрица */
+.mxl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.grid5{display:grid;grid-template-columns:30px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(64px,auto)) 24px;gap:3px}
+.cell{border-radius:4px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;border:0;font:inherit;cursor:pointer;color:var(--z-on)}
+.cell.zw{color:var(--z-watch-ink)}
+.cell .n{font-size:22px;font-weight:600;line-height:1}
+.cell .pv{font-size:11px;opacity:.85}
+.cell.empty{opacity:.45}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.ylab,.xlab{font-size:11px;color:var(--ink-3);display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.axis{font-size:11px;color:var(--ink-3);margin-top:4px;display:flex;justify-content:space-between}
+.chg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px;background:var(--paper-2);border:1px solid var(--line);margin:0 0 14px;font-size:13px}
+.chg b{font-variant-numeric:tabular-nums}
+.cellist{font-size:12.5px;border:1px solid var(--line);padding:8px 10px;margin-top:10px;background:var(--paper-2)}
+.cellist div{margin:2px 0}
+
+/* Графики */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink-2);font-family:var(--f-ui);font-size:11px}
+.chart .ax{stroke:var(--line-strong);stroke-width:1}
+.chart .gr{stroke:var(--line);stroke-width:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 6px}
+.kpi{border:1px solid var(--line);padding:10px 12px;min-width:0}
+.kpi .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.kpi .v{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--ink-2)}
+.kpi.bad .v{color:var(--bad)} .kpi.ok .v{color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:6px;font-size:13px}
+.verdict.ok{background:var(--ok-soft)} .verdict.bad{background:var(--bad-soft)}
+.mtab td{padding:6px 8px}
+.mtab tr.cur td{background:var(--paper-2);font-weight:600}
+
+/* Журнал */
+.jsrc{font-size:11px;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.js-real{background:var(--bad-soft);color:var(--bad)} .js-fact{background:var(--warn-soft);color:var(--warn)} .js-late{background:var(--bad-soft);color:var(--bad)} .js-esc{background:var(--esc-soft);color:var(--ink-2)} .js-b{background:var(--bad-soft);color:var(--bad)} .js-rev{background:var(--opp-soft);color:var(--opp)}
+table.jr{min-width:1100px}
+table.jr td{font-size:12.5px}
+
+.rbars{display:grid;gap:6px;margin:4px 0 16px}
+.rbar{display:grid;grid-template-columns:minmax(150px,240px) minmax(80px,1fr) auto;gap:10px;align-items:center;font-size:12.5px}
+.rbtrack{height:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.rbtrack span{display:block;height:100%;background:var(--z-org)}
+.rbv{color:var(--ink-2);white-space:nowrap}
+.rbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rbcol{border:1px solid var(--line-strong);background:var(--paper);min-width:0}
+.rbcol>header{background:var(--ink);color:var(--paper);padding:10px 12px}
+.rbcol>header h3{margin:0;font-size:15px;color:var(--paper)}
+.rbcol>header p{margin:2px 0 4px;font-size:12px;opacity:.8}
+.rbcol>header .mono{opacity:.7}
+.rbst{font-size:11.5px;opacity:.85}
+.rbk{padding:10px 12px;border-top:1px solid var(--line)}
+.rbh{all:unset;cursor:pointer;display:flex;gap:6px;align-items:baseline;font-weight:600;font-size:13.5px;width:100%;flex-wrap:wrap}
+.rbh:hover{color:var(--doc)} .rbh:focus-visible{outline:2px solid var(--doc)}
+.rbc{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--ink-2)}
+.rbc b{color:var(--z-red)}
+.rbd{font-size:11.5px;color:var(--ink-3);margin:2px 0 6px}
+.rbr{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 40px 1fr;gap:6px;align-items:start;font-size:12px;padding:3px 2px;width:100%;box-sizing:border-box;border-radius:3px}
+.rbr:hover{background:var(--paper-2)} .rbr:focus-visible{outline:2px solid var(--doc)}
+.rbr .sw{min-width:0;font-size:10.5px;height:17px;line-height:17px}
+.rbr .mono{font-size:11px;color:var(--ink-3);padding-top:1px}
+.rbr.old{opacity:.55}
+.rbr i{font-style:normal;font-size:10.5px;color:var(--ink-3)}
+.rbempty{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:6px 8px;border-radius:4px}
+.js-unk{background:var(--esc-soft);color:var(--ink)} .js-team{background:var(--warn-soft);color:var(--warn)} .js-early{background:var(--ok-soft);color:var(--ok)}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px}
+ul.l{margin:4px 0 0;padding-left:1.2em;max-width:84ch}
+ul.l li{margin:3px 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:14px;font-size:11.5px;color:var(--on-page-2)}
+details.qs{margin-top:16px;background:var(--paper);padding:12px 18px}
+details.qs summary{cursor:pointer;font-weight:600;color:var(--doc)}
+details.qs ol{margin:10px 0 2px;padding-left:1.3em;font-family:var(--f-doc);font-size:14.5px;max-width:90ch}
+details.qs li{margin:6px 0}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:7px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+
+@media (max-width:860px){.card,.mxl,.two,.rules{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.head{align-items:flex-start}.logo{width:48px;height:48px}.sticky{min-width:160px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.pill.p-team{background:#efe8fa;color:#7048b8}
+.sig{font-size:12.5px;width:86px}
+.pc,.ic{font-size:12.5px!important}
+.grid3{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(96px,auto)) 24px;gap:4px}
+.edu{border:1px dashed var(--z-org);background:color-mix(in srgb,var(--z-org) 10%,transparent);padding:9px 12px;margin:0 0 12px;font-size:13.5px}
+.lvt{border-collapse:separate;border-spacing:2px;font-size:11px;margin:4px 0 8px}
+.lvt th{font-weight:500;color:var(--ink-3);text-align:left;padding:0 4px;white-space:nowrap}
+.lvt td{width:28px;height:20px;text-align:center;color:var(--z-on);font-weight:600;border-radius:3px}
+</style>
+
+
+<div class="wrapw">
+<header class="head">
+  <div class="logo" role="img" aria-label="Логотип PMO"></div>
+  <div class="head-main">
+    <div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>Собственность компании Altavera · Конфиденциально<span class="doctype">Реестр рисков</span></div>
+    <h1>Реестр рисков · «OneTrade: единое приложение для автоторговли криптоактивами и ценными бумагами»</h1>
+    <div class="facts">
+      <span>Документ <b>RR-OT-<span data-d="1" data-f="y"></span>-01</b></span>
+      <span>Версия <b>3.0</b></span>
+      <span>Статус на <b class="num" data-d="42" data-f="dn"></b></span>
+      <span>Владелец реестра <b>Ксения (РП)</b></span>
+      <span>Следующий пересмотр <b class="num" data-d="45" data-f="dn"></b>, Совет по изменениям</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-v="reestr" id="t-reestr">Реестр</button>
+  <button role="tab" data-v="rbs" id="t-rbs">RBS</button>
+  <button role="tab" data-v="dynamics" id="t-dynamics">Матрица и динамика</button>
+  <button role="tab" data-v="journal" id="t-journal">Журнал проблем</button>
+</div>
+<main class="panel" id="panel" role="tabpanel"></main>
+
+<div class="foot">
+  <span>RR-OT-<span data-d="1" data-f="y"></span>-01 · v3.0 · вероятность и влияние: низкая, средняя, высокая; уровень — по сочетанию; высокое влияние — больше 5 раб. дней (допуск устава), больше $10 тыс. или любое нарушение комплаенса</span>
+  <span>Связанные документы: устав (терминирующие риски — п. 9), бизнес-кейс (выгоды B1–B4, аппетит к риску), Гант (Baseline 2, статус Д42), реестр стейкхолдеров, план коммуникаций</span>
+</div>
+</div>
+
+<script src="data/project.js" charset="utf-8"></script>
+<script src="data/plan.js" charset="utf-8"></script>
+<script src="data/stakeholders.js" charset="utf-8"></script>
+<script src="data/comms.js" charset="utf-8"></script>
+<script src="data/risks.js" charset="utf-8"></script>
+<script src="data/benefits.js" charset="utf-8"></script>
+<script src="js/status.js" charset="utf-8"></script>
+<script src="js/shell.js" charset="utf-8"></script>
+<script src="data/risks-view.js" charset="utf-8"></script>
+<script>
+/* Плавающий календарь, как в Ганте и уставе: Д1 = первый понедельник следующего месяца, пятидневка. */
+(()=>{
+  const DAY=864e5;
+  const dow=n=>(new Date(n*DAY).getUTCDay()+6)%7;
+  const S0=(()=>{const n=new Date();let s=Math.round(Date.UTC(n.getFullYear(),n.getMonth()+1,1)/DAY);while(dow(s)!==0)s++;return s})();
+  const wd=k=>{let t=S0;if(k>=1){let n=k-1;while(n>0){t++;if(dow(t)<5)n--}}else{let n=-k;while(n>0){t--;if(dow(t)<5)n--}}return t};
+  const D=n=>new Date(n*DAY);
+  const p2=x=>String(x).padStart(2,'0');
+  const fmt=n=>{const d=D(n);return p2(d.getUTCDate())+'.'+p2(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
+  const sh=n=>{const d=D(n);return p2(d.getUTCDate())+'.'+p2(d.getUTCMonth()+1)};
+  const dnLabel=k=>'Д'+String(k).replace('-','−');
+  window.OT={wd,fmt,sh:k=>sh(wd(k)),dn:k=>fmt(wd(k))+' ('+dnLabel(k)+')',y:()=>String(D(wd(1)).getUTCFullYear())};
+  document.querySelectorAll('[data-d]').forEach(el=>{const k=+el.dataset.d,f=el.dataset.f||'';el.textContent=f==='y'?OT.y():f==='dn'?OT.dn(k):fmt(wd(k))});
+})();
+</script>
+
+<script>
+(()=>{
+/* ═══════════ Параметры (план управления рисками) ═══════════ */
+const {NOW,PM,PL,PN,IV,LV,lv,DYN,QUANT,RES,OBJ,TAC,ST,WH,SNAP,RBS,R,HIST,$,esc,money,dfmt,sc,rsc,zone,ZN,ZC,tint,tintI,active,isWatch,isQuant,late,astat,mitDone,overdue,pr,dayCell,whereTag,tacTag,emv,remv,reserve,accepted,trendOf,RANK,escWait,ISSUES,AUDITS}=OT_RV;
+/* ═══════════ Сводка ═══════════ */
+function totals(){
+  const q=R.filter(r=>r.t==='T'&&isQuant(r));
+  const sum=f=>q.reduce((s,r)=>s+f(r),0);
+  return {q,emv:sum(r=>emv(r).c),remv:sum(r=>remv(r).c),res:sum(reserve),acc:sum(r=>accepted(r).c),accd:sum(r=>accepted(r).d),
+    opp:R.filter(r=>r.t==='O'&&r.st==='act').reduce((s,r)=>s+remv(r).c,0),
+    escEmv:R.filter(r=>r.t==='T'&&r.st==='esc').reduce((s,r)=>s+emv(r).c,0)};
+}
+/* ═══════════ Реестр ═══════════ */
+let F='all',Q='',OPEN=new Set();
+const FL=[['all','Все активные'],['top','Топ-5'],['watch','Наблюдение'],['closed','Закрытые']];
+function pass(r){
+  if(F.startsWith('rbs:'))return active(r)&&r.rbs===F.slice(4);
+  if(F==='closed')return r.st==='closed'||r.st==='real';
+  if(!active(r))return false;
+  if(F==='top')return RANK[r.id]<=5;
+  if(F==='red')return sc(r)>=3;
+  if(F==='late')return overdue(r).length>0;
+  if(F==='watch')return isWatch(r);
+  return true;
+}
+function reestr(){
+  let h=`<h2>Реестр рисков</h2><p class="lead">Вероятность и влияние оцениваются словами — низкая, средняя, высокая, а уровень риска определяется по их сочетанию в матрице. Количественный анализ (EMV и планы А и Б) — для среднего и высокого уровня; риски низкого уровня — в списке наблюдения. Метка «команда» — риск найден на мозговом штурме команды. Нажмите на строку, чтобы открыть карточку риска.</p>
+  <div class="bar"><div class="seg" role="group" aria-label="Фильтр">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${F===k}">${t}</button>`).join('')}</div>${F.startsWith('rbs:')?`<button class="btn" data-f="all">RBS ${F.slice(4)} · ${esc(rbsName(F.slice(4)))} ✕</button>`:''}
+  <input type="search" id="q" placeholder="Поиск: ID, владелец, ИСР, B1…" value="${esc(Q)}" aria-label="Поиск по реестру"></div>`;
+  let list=R.filter(pass);
+  if(Q){const q=Q.toLowerCase();list=list.filter(r=>[r.id,r.title,r.own,r.cat,r.rbs,rbsName(r.rbs),(r.links||[]).join(' '),(r.mit||[]).map(a=>a[1]).join(' ')].join(' ').toLowerCase().includes(q))}
+  if(F==='closed')return h+closedTable(list)+legend();
+  const grp=r=>r.st==='esc'?0:isWatch(r)?3:sc(r)>=QUANT?1:2;
+  const GN=['Эскалированные · решение за пределами проекта','Средний и высокий уровень · количественный анализ и планы','Низкий уровень','Низкий уровень · наблюдение, пересмотр раз в месяц'];
+const GN_OLD=['','Угрозы проекта · значимость 8 и выше: количественный анализ и планы','Угрозы низкой значимости · 5–7: простой ответ, без EMV','Список наблюдения · ниже 5: ответ не планируется, пересмотр раз в месяц',];
+  list.sort((a,b)=>grp(a)-grp(b)||(RANK[a.id]||0)-(RANK[b.id]||0)||sc(b)-sc(a)||a.id.localeCompare(b.id));
+  h+=`<div class="tw"><table class="reg"><thead>
+   <tr class="g"><th class="g0 sticky"></th><th class="g0"></th><th colspan="3">Качественный анализ</th><th class="gq">Количеств.</th><th class="gr">План А</th><th class="gq">Количеств.</th><th class="gr" colspan="3">План Б</th><th class="g0"></th></tr>
+   <tr class="h"><th class="sticky">Риск</th><th>Описание: событие → последствие</th><th class="c">Вероят&shy;ность</th><th class="c">Влия&shy;ние</th><th class="c">Уровень</th><th class="r">EMV</th><th>Меры заранее (mitigation)</th><th class="r">Residual EMV</th><th>Триггер</th><th>Что делаем по триггеру</th><th class="r">Резерв на план Б</th><th>Владелец</th></tr></thead><tbody>`;
+  if(!list.length)h+=`<tr><td colspan="12" style="color:var(--ink-3)">Ничего не найдено. Сбросьте фильтр или поиск.</td></tr>`;
+  let lastG=null;
+  list.forEach(r=>{const g=grp(r);
+    if(g!==lastG){lastG=g;h+=`<tr class="grp"><td class="sticky" colspan="1">${GN[g]}</td><td colspan="11"></td></tr>`}
+    h+=row(r);
+    if(OPEN.has(r.id))h+=`<tr class="det"><td colspan="12">${card(r)}</td></tr>`;
+  });
+  if(F==='all'&&!Q){const T=totals(),left=RES.cont-RES.used;
+    h+=`<tr class="tot"><td class="sticky">Итого по угрозам с количественным анализом (${T.q.length})</td><td colspan="4" style="font-weight:400;color:var(--ink-2)">Доллары складываются, дни — нет: задержки на разных ветках Ганта не суммируются.</td><td class="money">${money(T.emv)}</td><td></td><td class="money">${money(T.remv)}<span class="d">цель</span></td><td></td><td></td><td class="money">${money(T.res)}<span class="d">остаток ${money(left)}</span><span class="acc2">принято: ${money(T.acc)} · ${dfmt(T.accd)} дн.</span></td><td></td></tr>`;}
+  h+=`</tbody></table></div>`+legend();
+  return h;
+}
+function sigCell(r){const s=sc(r),z=zone(s),tr=trendOf(r);
+  const cls=r.t==='O'?'zp':ZC[z];
+  return `<td class="sig ${cls}">${ZN[z]}${tr&&tr!=='flat'?`<small>${tr==='new'?'новый':tr==='up'?'▲':'▼'}</small>`:''}</td>`}
+function moneyCell(o,target){if(!o)return`<td class="dash">—</td>`;
+  return `<td class="money ${target?'target':''}">${o.c?money(o.c):'—'}${o.d?`<span class="d">${dfmt(o.d)} дн.</span>`:''}${target?'<span class="tg">цель</span>':''}</td>`}
+function row(r){
+  const o=OPEN.has(r.id),w=isWatch(r),q=isQuant(r)||(r.st==='esc');
+  let h=`<tr class="row ${o?'open':''} ${w?'watch':''} ${r.st==='esc'?'escrow':''}" data-id="${r.id}" tabindex="0" aria-expanded="${o}">
+   <td class="sticky"><div class="rid"><span>${r.id}</span><span title="${esc(rbsName(r.rbs))}">RBS ${r.rbs}</span>${RANK[r.id]?`<span class="rk">#${RANK[r.id]}</span>`:''}${r.zero?'<span class="pill p-zero">вне аппетита</span>':''}${r.st==='esc'?'<span class="pill p-esc">эскалирован</span>':''}${w?'<span class="pill p-watch">наблюдение</span>':''}${r.src==='team'?'<span class="pill p-team">команда</span>':''}</div><div class="rt">${esc(r.title)}</div></td>
+   <td class="desc">${esc(cap(r.e))} → ${esc(r.f)}</td>
+   <td class="pc ${tint(r.p)}">${PN[r.p]}</td><td class="ic ${tintI(r.i)}">${PN[r.i]}</td>${sigCell(r)}`;
+  if(r.st==='esc'){
+    h+=moneyCell(emv(r))+`<td class="esccell" colspan="6">Эскалация → ${esc(r.esc)}<span>${esc(r.escTxt)}</span>${escLine(r)}</td><td>${esc(r.own)}</td></tr>`;return h}
+  h+=q?moneyCell(r.t==='O'?{c:-emv(r).c,d:-emv(r).d}:emv(r)):`<td class="dash">—</td>`;
+  // mitigation
+  if(r.mit&&r.mit.length){const n=r.mit.length,d=r.mit.filter(a=>a[3]==='done').length,l=overdue(r).length;
+    h+=`<td class="planc">${tacTag(r.tac)}${esc(r.mitSum)}<div class="prog"><span class="pbar">${r.mit.map(a=>`<i class="${astat(a)}"></i>`).join('')}</span>${d} из ${n} выполнено${l?` · <span class="late">просрочено ${l}</span>`:''}</div></td>`;
+  }else h+=`<td class="dash">${w?'принять пассивно':'—'}</td>`;
+  if(q){const re=remv(r);h+=moneyCell(r.t==='O'?{c:-re.c,d:-re.d}:re,!mitDone(r));
+    h+=`<td class="trg">${esc(r.trig)}</td>`;
+    h+=`<td class="planc">${tacTag(r.A.tac)}${esc(r.A.txt)}<span class="ready ${r.A.ready?'y':'n'}">${r.A.ready?'● план Б готов':'○ не готов: '+esc(r.A.prep||'')}</span></td>`;
+    if(r.t==='T'){const a=accepted(r);h+=`<td class="money">${money(reserve(r))}${(a.c||a.d)?`<span class="acc2">принято: ${a.c?money(a.c):''}${a.c&&a.d?' · ':''}${a.d?dfmt(a.d)+' дн.':''}</span>`:''}</td>`}else h+=`<td class="dash">—</td>`;
+  }else h+=`<td class="dash">—</td><td class="trg">${esc(r.trig||'—')}</td><td class="dash">—</td><td class="dash">—</td>`;
+  h+=`<td>${esc(r.own)}</td></tr>`;return h;
+}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const ESC={acc:['●','принято владельцем','esc-acc'],sent:['○','передано, ждёт подтверждения','esc-sent'],prop:['○','предложено, ещё не передано','esc-prop'],ret:['↩','возвращено в проект','esc-ret']};
+function escLine(r){const e=r.escSt;if(!e)return'';const x=ESC[e.s];
+  let t=e.s==='acc'?`с ${dayCell(e.d)} · ${esc(e.where)} · пересмотр ${dayCell(e.next)}`:e.s==='ret'?esc(e.why||''):`с ${dayCell(e.d)} · ${esc(e.where)} · ответ до ${dayCell(e.due)}${e.how?' ('+esc(e.how)+')':''}`;
+  const late=escWait(r)>5;
+  return `<details class="escpop"><summary class="escst ${x[2]}" title="Подробнее">${x[0]} ${x[1]}${late?' · больше 5 дней без ответа':''} <span class="escq">ⓘ</span></summary><div class="escbox"><b>${x[1][0].toUpperCase()+x[1].slice(1)}</b><br>${t}</div></details>`}
+function rbsName(id){for(const c of RBS)for(const k of c.ch)if(k.id===id)return k.n;return ''}
+function card(r){
+  const O=r.t==='O',e=emv(r);
+  let h=`<div class="card"><div>
+   <div class="k">Формулировка</div>
+   ${r.c?`<p class="meta"><b>Из-за того, что</b> ${esc(r.c)}, <b>может произойти так, что</b> ${esc(r.e)}, <b>${O?'и это даст':'что приведёт к последствию:'}</b> ${esc(r.f)}.</p>`:''}
+   ${r.closed?`<p>${esc(r.closed)}</p>`:''}`;
+  if(r.mit&&r.mit.length){h+=`<div class="k">План А · меры заранее (mitigation) ${tacTag(r.tac)}</div>
+   <table class="acts"><thead><tr><th>Мера</th><th>Исполнитель</th><th>Срок</th><th>Статус</th><th>Где живёт</th></tr></thead><tbody>${r.mit.map(a=>`<tr><td>${esc(a[0])}${a[5]?`<div style="color:var(--ink-3);font-size:11.5px">подтверждение: ${esc(a[5])}</div>`:''}</td><td>${esc(a[1])}</td><td style="white-space:nowrap">${dayCell(a[2])}</td><td><span class="st ${astat(a)}">${ST[astat(a)]}</span></td><td>${whereTag(a[4])}</td></tr>`).join('')}</tbody></table>`;
+   if(r.mitCost!=null&&r.rp&&r.t==='T'&&isQuant(r)){const cut=e.c-remv(r).c,cutd=e.d-remv(r).d;
+     h+=`<p style="font-size:12.5px">Стоимость плана А <b>${money(r.mitCost)}</b> — в базовый план${r.mit.some(a=>a[4]==='cr')?' и через запрос на изменение':''}. Снижение EMV: <b>${money(cut)}</b>${cutd>0?` и ${dfmt(cutd)} дн.`:''}.${r.mitCost>cut&&cutd>0?' По деньгам мера не окупается — она покупает сроки.':r.mitCost>cut?' По EMV мера не окупается; её оправдывает влияние на качество или аппетит к риску.':''}</p>`;}
+  }
+  if(r.A){h+=`<div class="k">План Б · по триггеру ${tacTag(r.A.tac)}</div><p>${esc(r.A.txt)}. ${r.A.ready?'<span class="st done">Готов к запуску.</span>':`<span class="st late">Не готов: ${esc(r.A.prep||'')}.</span>`}${!O?` Стоимость исполнения ${money(r.A.cost)}; после плана Б остаётся ${money(r.A.lc)}${r.A.ld?` и ${r.A.ld} дн.`:''}.`:''}</p>`}
+  h+=`</div><div><dl class="kv">
+    <dt>Тип</dt><dd>${O?'Возможность':'Угроза'}</dd>
+    <dt>RBS</dt><dd>${r.rbs} ${esc(rbsName(r.rbs))}</dd>
+    ${r.escSt?`<dt>Эскалация</dt><dd>→ ${esc(r.esc)}<br>${escLine(r)}</dd>`:''}
+    <dt>Цели</dt><dd>${(r.obj||[]).map(o=>OBJ[o]).join(', ')}</dd>
+    ${r.prox?`<dt>Близость</dt><dd>${esc(r.prox)}</dd>`:''}
+    ${r.trig?`<dt>Триггер</dt><dd>${esc(r.trig)}</dd>`:''}
+    ${r.own?`<dt>Владелец</dt><dd>${esc(r.own)}</dd>`:''}
+    <dt>Оценка</dt><dd>Вероятность ${PN[r.p].toLowerCase()} (${PL[r.p]}), влияние ${PN[r.i].toLowerCase()} → уровень <b>${ZN[zone(sc(r))].toLowerCase()}</b>${r.rp?`; цель после мер: вероятность ${PN[r.rp].toLowerCase()}, влияние ${PN[r.ri].toLowerCase()} → <b>${ZN[zone(rsc(r))].toLowerCase()}</b>`:''}</dd>
+    ${r.cost||r.days?`<dt>${O?'Выигрыш':'Влияние'}</dt><dd class="num">${r.cost?money(r.cost):''}${r.cost&&r.days?' · ':''}${r.days?r.days+' раб. дн.':''}${r.days===null?' · проект останавливается':''}</dd>`:''}
+    ${r.zero?`<dt>Аппетит</dt><dd><span class="pill p-zero">нулевая толерантность</span> высокое влияние на комплаенс или репутацию — у совета нулевая толерантность, в сводку спонсору при любой вероятности</dd>`:''}
+   </dl>
+   <div class="k">История уровня</div><div class="hist">${SNAP.map((s,k)=>{const v=r.h[k];return `<span>${s.n.split(' · ')[1]}</span>`+(Array.isArray(v)?`<span class="sigm ${ZC[zone(lv(v[0],v[1]))]}">${ZN[zone(lv(v[0],v[1]))]}</span>`:`<span style="color:var(--ink-3)">${v===null?'—':v==='c'?'закрыт':v==='r'?'реализ.':'перекл.'}</span>`)}).join('<span style="color:var(--ink-3)">→</span>')}</div>
+   ${r.links?`<div class="k" style="margin-top:10px">Связи</div><div class="chipline">${r.links.map(l=>`<span class="lk">${esc(l)}</span>`).join('')}</div>`:''}
+  </div></div>`;
+  return h;
+}
+function closedTable(list){
+  return `<div class="tw"><table><thead><tr><th>ID</th><th>Риск</th><th class="c">Последняя оценка</th><th>Итог</th></tr></thead><tbody>${list.map(r=>{const v=[...r.h].reverse().find(Array.isArray);const s=lv(v[0],v[1]);
+   return `<tr class="row" data-id="${r.id}"><td class="mono">${r.id}</td><td><b>${esc(r.title)}</b><div><span class="pill ${r.st==='real'?'p-real':'p-closed'}">${r.st==='real'?'реализовался':r.h[2]==='x'?'переклассифицирован':'закрыт'}</span></div></td><td class="c"><span class="sw ${ZC[zone(s)]}">${ZN[zone(s)]}</span></td><td style="max-width:70ch">${esc(r.closed)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function legend(){
+  return `<div class="legend">
+  <div><div class="k">Уровень риска — по сочетанию</div>
+   <div class="small" style="font-size:11px;color:var(--ink-3)">строки — вероятность, столбцы — влияние</div>
+   <table class="lvt"><tr><th></th><th>низк.</th><th>сред.</th><th>выс.</th></tr>
+   <tr><th>выс.</th><td class="zo">С</td><td class="zr">В</td><td class="zr">В</td></tr>
+   <tr><th>сред.</th><td class="zl">Н</td><td class="zo">С</td><td class="zr">В</td></tr>
+   <tr><th>низк.</th><td class="zl">Н</td><td class="zl">Н</td><td class="zo">С</td></tr></table>
+   <div class="li"><span class="sw zr">В</span>высокий: ответ сейчас, сводка спонсору</div>
+   <div class="li"><span class="sw zo">С</span>средний: EMV, план А и план Б</div>
+   <div class="li"><span class="sw zl">Н</span>низкий: принять, наблюдать</div></div>
+  <div><div class="k">Шкалы</div>
+   <div class="li"><b>Вероятность:</b> низкая &lt; 20 %, средняя 20–50 %, высокая &gt; 50 %</div>
+   <div class="li"><b>Влияние</b> — по самой затронутой цели:</div>
+   <div class="li">низкое: до 3 раб. дней, до $5 тыс., мелкие пропуски</div>
+   <div class="li">среднее: 3–5 раб. дней, $5–10 тыс., одна серия тестов слабее</div>
+   <div class="li">высокое: больше 5 раб. дней, больше $10 тыс., вывод для совета под сомнением, любое нарушение комплаенса</div></div>
+  <div><div class="k">Под уровнем — тренд</div>
+   <div class="li"><b>▲</b> выросла с прошлого пересмотра (Д22)</div>
+   <div class="li"><b>▼</b> снизилась</div>
+   <div class="li"><b>новый</b> выявлен после Д22</div>
+   <div class="li" style="color:var(--ink-3)">без отметки — без изменений</div></div>
+  <div><div class="k">Тактика</div>
+   <div class="li">${tacTag('Снизить')}${tacTag('Передать')}${tacTag('Избегать')}</div>
+   <div class="li">${tacTag('Принять')}</div></div>
+  <div><div class="k">Выполнение мер</div>
+   <div class="li"><span class="pbar"><i class="done"></i></span>выполнено <span class="pbar"><i class="go"></i></span>в работе</div>
+   <div class="li"><span class="pbar"><i></i></span>запланировано <span class="pbar"><i class="late"></i></span>просрочено</div>
+   <div class="li"><span class="target">$800</span> серым — цель: меры ещё не выполнены</div>
+   <div class="li"><span class="ready y">● план Б готов</span> <span class="ready n">○ не готов</span></div></div>
+  <div><div class="k">Деньги</div>
+   <div class="li">EMV = вероятность (середина диапазона: 10, 35 или 65 %) × ущерб в долларах</div>
+   <div class="li">Резерв на план Б = вероятность после плана А × стоимость плана Б</div>
+   <div class="li">«Принято» — остаток последствий после плана Б, не покрытый резервом</div></div>
+  </div>`;
+}
+
+/* ═══════════ RBS ═══════════ */
+function rbsView(){
+  const act=R.filter(active),old=R.filter(r=>!active(r));
+  const stat=pre=>{const L=act.filter(r=>r.t==='T'&&(r.rbs===pre||r.rbs.startsWith(pre+'.')));
+    return{n:L.length,sig:L.reduce((s,r)=>s+sc(r),0),red:L.filter(r=>sc(r)>=3).length,emv:L.filter(isQuant).reduce((s,r)=>s+emv(r).c,0),
+      o:act.filter(r=>r.t==='O'&&r.rbs.startsWith(pre)).length}};
+  const tot=RBS.reduce((s,c)=>s+stat(c.id).sig,0);
+  const chip=r=>`<button class="rbr ${active(r)?'':'old'}" data-go="${r.id}" title="${esc(r.title)}"><span class="sw ${r.t==='O'?'zp':ZC[zone(sc(r))]}" ${r.t==='O'?'style="color:var(--paper)"':zone(sc(r))==='w'?'style="color:var(--z-watch-ink)"':''}>${active(r)?['','Н','С','В'][sc(r)]:'—'}</span><span class="mono">${r.id}</span><span class="rbt">${esc(r.title)}${!active(r)?` <i>${r.st==='real'?'реализовался':'закрыт'}</i>`:''}${r.st==='esc'?' <i>эскалирован</i>':''}</span></button>`;
+  let bars=RBS.map(c=>{const s=stat(c.id);return `<div class="rbar"><span class="rbn"><b>${c.id}</b> ${esc(c.n)}</span><span class="rbtrack"><span style="width:${tot?s.sig/tot*100:0}%"></span></span><span class="num rbv">${s.n} угроз · высоких ${s.red} · EMV ${money(s.emv)}</span></div>`}).join('');
+  let cols=RBS.map(c=>{const s=stat(c.id);
+    return `<section class="rbcol"><header><div class="mono">${c.id}</div><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><div class="rbst">${s.n} угроз</div></header>
+    ${c.ch.map(k=>{const L=act.filter(r=>r.rbs===k.id).sort((a,b)=>(a.t===b.t?0:a.t==='T'?-1:1)||sc(b)-sc(a));const O=old.filter(r=>r.rbs===k.id);const sk=stat(k.id);
+      return `<div class="rbk"><button class="rbh" data-rbs="${k.id}" title="Показать в реестре"><span class="mono">${k.id}</span> ${esc(k.n)}<span class="rbc">${L.length}${sk.red?` · <b>${sk.red} выс.</b>`:''} →</span></button><div class="rbd">${esc(k.d)}</div>
+      ${L.length?L.map(chip).join(''):`<div class="rbempty">Риски не выявлены. Пустая категория — повод спросить на следующем мозговом штурме: здесь правда ничего нет?</div>`}
+      ${O.length?O.map(chip).join(''):''}</div>`}).join('')}</section>`}).join('');
+  return `<h2>Иерархическая структура рисков (RBS)</h2><p class="lead">RBS группирует риски по источникам. Она нужна, чтобы при идентификации пройти по всем категориям и ничего не пропустить, и чтобы увидеть, где сосредоточен риск проекта. Буква в квадрате — уровень риска: Н, С или В. Нажмите на категорию, чтобы отфильтровать реестр, или на риск, чтобы открыть его карточку.</p>
+  <div class="rbars">${bars}</div>
+  <div class="rbgrid">${cols}</div>
+  <p class="note" style="margin-top:12px">Серым — закрытые риски: они остаются в RBS как история категории. Пустые категории — не доказательство, что там нет рисков: обычно это значит, что туда ещё не смотрели.</p>`;
+}
+
+/* ═══════════ Матрица и динамика (учебный пример) ═══════════ */
+let SI=DYN.length-1;
+function dynamics(){
+  const cur=DYN[SI],prev=SI>0?DYN[SI-1]:null;
+  const W=['','Низкая','Средняя','Высокая'];
+  const cnt=(D,p,i)=>D.M[p][i-1];
+  const byLvl=D=>{const o={1:0,2:0,3:0};[1,2,3].forEach(p=>[1,2,3].forEach(i=>o[lv(p,i)]+=cnt(D,p,i)));return o};
+  let g=`<div class="grid3">`;
+  for(let p=3;p>=1;p--){g+=`<div class="ylab">${W[p]}</div>`;
+    [1,2,3].forEach(i=>{const n=cnt(cur,p,i),pv=prev?cnt(prev,p,i):null,z=zone(lv(p,i));
+      const ar=pv===null?'':n>pv?'▲':n<pv?'▼':'';
+      g+=`<div class="cell ${ZC[z]} ${n?'':'empty'}" title="Вероятность ${W[p].toLowerCase()}, влияние ${W[i].toLowerCase()} → ${ZN[z].toLowerCase()} уровень"><span class="n">${n||''}</span>${pv!==null&&(n||pv)?`<span class="pv">${ar} было ${pv}</span>`:''}</div>`});}
+  g+=`<div></div>`+[1,2,3].map(i=>`<div class="xlab">${W[i]}</div>`).join('')+`</div>`;
+  const L=byLvl(cur),tot=L[1]+L[2]+L[3];
+  let ch;
+  if(prev){const P=byLvl(prev);
+    ch=`<div class="chg"><span>${prev.n} → ${cur.n}:</span><span>высокий уровень <b>${P[3]} → ${L[3]}</b></span><span>средний <b>${P[2]} → ${L[2]}</b></span><span>низкий <b>${P[1]} → ${L[1]}</b></span><span>активных <b>${P[1]+P[2]+P[3]} → ${tot}</b></span><span>закрыто с начала проекта <b>${prev.closed} → ${cur.closed}</b></span></div>`;
+  }else ch=`<div class="chg"><span>${cur.n}: <b>${tot}</b> активных рисков, из них высокого уровня <b>${L[3]}</b>. Выберите следующий пересмотр, чтобы увидеть изменения.</span></div>`;
+  // столбики по уровням
+  const Wd=520,H=220,pad={l:30,r:10,t:10,b:28},bw=62;
+  const data=DYN.map(D=>{const o=byLvl(D);return [o[1],o[2],o[3]]});
+  const mx=Math.max(...data.map(a=>a[0]+a[1]+a[2]));
+  const yv=v=>pad.t+(H-pad.t-pad.b)*(1-v/mx);
+  const col=['var(--z-low)','var(--z-org)','var(--z-red)'];
+  let svg=`<svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Число рисков по уровням на пересмотрах">`;
+  [0,10,20,30].filter(v=>v<=mx).forEach(v=>svg+=`<line class="gr" x1="${pad.l}" x2="${Wd-pad.r}" y1="${yv(v)}" y2="${yv(v)}"/><text x="${pad.l-6}" y="${yv(v)+4}" text-anchor="end">${v}</text>`);
+  const step=(Wd-pad.l-pad.r-40-bw)/(DYN.length-1);
+  data.forEach((a,k)=>{const x=pad.l+20+k*step;let acc=0;
+    a.forEach((n,z)=>{if(!n)return;const y1=yv(acc+n),y0=yv(acc);svg+=`<rect x="${x}" y="${y1}" width="${bw}" height="${y0-y1}" fill="${col[z]}"${k===SI?'':' opacity=".55"'}><title>${['Низкий','Средний','Высокий'][z]}: ${n}</title></rect>`;if(y0-y1>13)svg+=`<text x="${x+bw/2}" y="${(y0+y1)/2+4}" text-anchor="middle" style="fill:var(--z-on);font-weight:600">${n}</text>`;acc+=n});
+    svg+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${DYN[k].n.replace('Статус · ','')}</text>`});
+  svg+=`</svg>`;
+  return `<h2>Матрица и динамика</h2>
+  <div class="edu"><b>Как читать.</b> Первые три среза — реальные оценки из истории реестра: старт проекта, Д22 и день статуса Д42. Последний срез — куда придёт реестр, если все меры плана А выполнены и оценки снизятся до целевых. Считаются только угрозы; эскалированные риски стоят на своих местах, проект их снизить не может.</div>
+  <p class="lead">Вероятность и влияние оцениваются словами: низкая, средняя, высокая. Уровень риска определяется не умножением, а по клетке: где пересеклись вероятность и влияние, такой и цвет. Крупная цифра — сколько рисков в клетке, мелкая — сколько было на предыдущем пересмотре.</p>
+  <div class="bar"><div class="seg" role="group" aria-label="Пересмотр">${DYN.map((s,k)=>`<button data-snap="${k}" aria-pressed="${SI===k}">${s.n}</button>`).join('')}</div></div>
+  ${ch}
+  <div class="mxl"><div>${g}<div class="axis"><span>↑ Вероятность</span><span>Влияние →</span></div></div>
+  <div><h3 style="margin-top:0">Риски по уровням</h3>${svg}
+  <p class="note">Хороший знак — не то, что рисков стало меньше вообще, а то, что они уходят из красной зоны: меры снизили вероятность или влияние, а часть рисков закрылась, когда прошли их сроки (допуск регулятора, приёмка платформы, открытие счетов).</p></div></div>`;
+}
+
+function journal(){
+  const op=ISSUES.filter(i=>i.open);
+  const escN=op.filter(i=>/скалир/.test(i.st)).length,lateN=op.filter(i=>i.due<NOW).length;
+  const lateM=R.filter(active).flatMap(r=>overdue(r).map(a=>({r,a})));
+  return `<h2>Журнал проблем</h2><p class="lead">Судовой журнал проекта: что случилось, кто выявил, что решено, статус и даты. Сюда попадает то, что уже произошло или видно как факт: реализовавшийся риск (в том числе из списка наблюдения), событие, которого не было в реестре, сбой плана Б, просроченная мера по риску высокого уровня, конфликт или проблема плана без исходного риска. Часть записей — уроки пилотной группы: пять сотрудников-трейдеров, на которых с Д30 по Д41 калибровали платформу до прихода бета-группы.</p>
+  <div class="kpis">
+   <div class="kpi bad"><div class="k">Открыто</div><div class="v">${op.length}</div><div class="s">из ${ISSUES.length} записей</div></div>
+   <div class="kpi"><div class="k">Эскалировано</div><div class="v">${escN}</div><div class="s">ждут решения спонсора</div></div>
+   <div class="kpi"><div class="k">На решении Совета Д45</div><div class="v">${op.filter(i=>i.due===45).length}</div><div class="s">CR-005, CR-006</div></div>
+   <div class="kpi ${lateN?'bad':'ok'}"><div class="k">Просроченные решения</div><div class="v">${lateN}</div><div class="s">срок раньше Д${NOW}</div></div>
+   <div class="kpi"><div class="k">Аудиты рисков</div><div class="v">${AUDITS.length}</div><div class="s">открыты по итогам проблем</div></div>
+  </div>
+  <div class="tw"><table class="jr"><thead><tr><th>ID</th><th>Дата</th><th>Что случилось</th><th>Источник</th><th>Кто выявил</th><th>Что решено делать</th><th>Владелец</th><th>Срок</th><th>Статус</th></tr></thead><tbody>
+  ${ISSUES.map(i=>`<tr style="${i.open?'':'color:var(--ink-3)'}"><td class="mono">${i.id}</td><td style="white-space:nowrap">${dayCell(i.d)}<div style="font-size:11px;color:var(--ink-3)">${OT.sh(i.d)}</div></td><td style="min-width:240px">${esc(i.what)}</td><td><span class="jsrc js-${i.src[0]}">${esc(i.src[1])}</span></td><td>${esc(i.who)}</td><td style="min-width:240px">${esc(i.dec)}</td><td>${esc(i.own)}</td><td style="white-space:nowrap">${dayCell(i.due)}</td><td><b>${esc(i.st)}</b></td></tr>`).join('')}
+  </tbody></table></div>
+  <h3>Аудиты рисков</h3>
+  <p class="note">Когда проблему поймали рано, но поняли, что за ней стоит источник новых рисков, назначают аудит: проверить всю категорию, а не только сломавшуюся деталь. Результат аудита — новые или переоценённые риски в реестре.</p>
+  <div class="tw" style="border:0"><table><thead><tr><th>ID</th><th>Что проверяем</th><th>Повод</th><th>Объём</th><th>Результат</th><th>Владелец</th><th>Срок</th><th>Статус</th></tr></thead><tbody>${AUDITS.map(a=>`<tr><td class="mono">${a.id}</td><td><b>${esc(a.n)}</b></td><td class="mono">${a.from}</td><td style="min-width:240px">${esc(a.scope)}</td><td>${esc(a.out)}</td><td>${esc(a.own)}</td><td>${dayCell(a.due)}</td><td><span class="st ${a.st}">${ST[a.st]}</span></td></tr>`).join('')}</tbody></table></div>
+  <h3>Все просроченные меры mitigation (${lateM.length})</h3>
+  <p class="note">В журнал отдельной записью попадают только просрочки по рискам высокого уровня: I-04 и I-05. Остальные разбираются на еженедельном пересмотре.</p>
+  <div class="tw" style="border:0"><table><thead><tr><th>Риск</th><th class="c">Уровень</th><th>Мера</th><th>Исполнитель</th><th>Срок</th></tr></thead><tbody>${lateM.map(({r,a})=>`<tr><td><span class="mono">${r.id}</span> ${esc(r.title)}</td><td class="c"><b>${ZN[zone(sc(r))]}</b></td><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td class="late">Д${a[2]}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+const VIEWS={reestr,rbs:rbsView,dynamics,journal};
+function render(){
+  let v=(location.hash||'').slice(1);if(!VIEWS[v])v='reestr';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+  $('#panel').innerHTML=VIEWS[v]();
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;render()}});
+window.addEventListener('hashchange',render);
+$('#panel').addEventListener('click',e=>{
+  const pop=e.target.closest('.escpop');document.querySelectorAll('details.escpop[open]').forEach(d=>{if(d!==pop)d.open=false});if(pop)return;
+  const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;render();return}
+  const s=e.target.closest('[data-snap]');if(s){SI=+s.dataset.snap;render();return}
+  const go=e.target.closest('[data-go]');if(go){const id=go.dataset.go,r=R.find(x=>x.id===id);OPEN=new Set([id]);F=active(r)?'all':'closed';Q='';location.hash='reestr';render();const row=document.querySelector(`tr.row[data-id="${id}"]`);row&&row.scrollIntoView({block:'center'});return}
+  const rb=e.target.closest('[data-rbs]');if(rb){F='rbs:'+rb.dataset.rbs;Q='';location.hash='reestr';render();return}
+  const r=e.target.closest('tr.row');if(r){const id=r.dataset.id;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()}
+});
+$('#panel').addEventListener('keydown',e=>{const r=e.target.closest('tr.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=r.dataset.id;r.click();setTimeout(()=>{const n=document.querySelector(`tr.row[data-id="${id}"]`);n&&n.focus()},0)}});
+$('#panel').addEventListener('input',e=>{
+  if(e.target.id==='q'){Q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
+render();
+})();
+</script>
+<script>/* favicon: link[rel=icon] учитывается только в <head>, поэтому вставляем его туда */
+(()=>{try{document.querySelectorAll('link[rel~="icon"]').forEach(n=>n.remove());const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href='data:image/png;base64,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';document.head.appendChild(l);}catch(e){}})();
+</script>
+
+</body></html>
