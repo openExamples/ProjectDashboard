@@ -1,3 +1,5 @@
+/* © 2026 Иван Селиховкин · https://iselihovkin.com/ · km-license
+   Код — лицензия MIT: можно использовать и изменять при сохранении этой строки. */
 /* Сводка PMO «OneTrade» на день статуса Д42.
    Источники: data/pmo-data.js (снимок Ганта: EVA, S-кривая, ИСР, вехи), data/risks.js + data/risks-view.js (реестр рисков и проблем),
    data/comms.js (журнал коммуникаций), data/benefits.js (выгоды), js/status.js (светофоры стейкхолдеров). */
